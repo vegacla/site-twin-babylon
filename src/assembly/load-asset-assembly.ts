@@ -13,6 +13,7 @@ import { registerMesh } from "../rendering/render-registration";
 import type { RenderingServices } from "../rendering/render-registration";
 
 type Vector3Tuple = readonly [number, number, number];
+type StretchAxis = "x" | "y" | "z";
 
 interface AssemblyInstanceSpec {
   id: string;
@@ -26,11 +27,25 @@ interface AssemblyConnectionSpec {
   from: readonly [instanceId: string, connectorId: string];
   to: readonly [instanceId: string, connectorId: string];
   alignRotation?: boolean;
+  offset?: Vector3Tuple;
+}
+
+interface AssemblySpanSpec {
+  instance: string;
+  startConnector?: string;
+  endConnector?: string;
+  from: readonly [instanceId: string, connectorId: string];
+  to: readonly [instanceId: string, connectorId: string];
+  stretchAxis?: StretchAxis;
+  alignRotation?: boolean;
+  startOffset?: Vector3Tuple;
+  endOffset?: Vector3Tuple;
 }
 
 interface AssetAssemblySpec {
   instances: AssemblyInstanceSpec[];
-  connections: AssemblyConnectionSpec[];
+  connections?: AssemblyConnectionSpec[];
+  spans?: AssemblySpanSpec[];
 }
 
 interface LoadedAssemblyInstance {
@@ -201,10 +216,122 @@ function applyConnection(
 
   const delta = fromConnector
     .getAbsolutePosition()
+    .add(vectorFromTuple(connection.offset))
     .subtract(toConnector.getAbsolutePosition());
 
   toInstance.root.position.addInPlace(delta);
   toInstance.root.computeWorldMatrix(true);
+}
+
+function scaleAxis(
+  root: TransformNode,
+  axis: StretchAxis,
+  ratio: number,
+): void {
+  if (axis === "x") {
+    root.scaling.x *= ratio;
+  } else if (axis === "y") {
+    root.scaling.y *= ratio;
+  } else {
+    root.scaling.z *= ratio;
+  }
+}
+
+function alignVector(
+  root: TransformNode,
+  from: Vector3,
+  to: Vector3,
+): void {
+  const deltaRotation = Quaternion.Identity();
+
+  Quaternion.FromUnitVectorsToRef(
+    from.normalize(),
+    to.normalize(),
+    deltaRotation,
+  );
+
+  root.rotationQuaternion = deltaRotation.multiply(
+    worldRotationOf(root),
+  );
+  root.computeWorldMatrix(true);
+}
+
+function applySpan(
+  instances: Map<string, LoadedAssemblyInstance>,
+  span: AssemblySpanSpec,
+): void {
+  const spanInstance = getRequiredInstance(instances, span.instance);
+  const startConnector = getRequiredConnector(
+    spanInstance,
+    span.instance,
+    span.startConnector ?? "start",
+  );
+  const endConnector = getRequiredConnector(
+    spanInstance,
+    span.instance,
+    span.endConnector ?? "end",
+  );
+
+  const [fromInstanceId, fromConnectorId] = span.from;
+  const [toInstanceId, toConnectorId] = span.to;
+  const fromConnector = getRequiredConnector(
+    getRequiredInstance(instances, fromInstanceId),
+    fromInstanceId,
+    fromConnectorId,
+  );
+  const toConnector = getRequiredConnector(
+    getRequiredInstance(instances, toInstanceId),
+    toInstanceId,
+    toConnectorId,
+  );
+
+  spanInstance.root.computeWorldMatrix(true);
+  startConnector.computeWorldMatrix(true);
+  endConnector.computeWorldMatrix(true);
+  fromConnector.computeWorldMatrix(true);
+  toConnector.computeWorldMatrix(true);
+
+  const targetStart = fromConnector
+    .getAbsolutePosition()
+    .add(vectorFromTuple(span.startOffset));
+  const targetEnd = toConnector
+    .getAbsolutePosition()
+    .add(vectorFromTuple(span.endOffset));
+  const targetVector = targetEnd.subtract(targetStart);
+  const currentVector = endConnector
+    .getAbsolutePosition()
+    .subtract(startConnector.getAbsolutePosition());
+  const currentLength = currentVector.length();
+  const targetLength = targetVector.length();
+
+  if (currentLength === 0 || targetLength === 0) {
+    return;
+  }
+
+  scaleAxis(
+    spanInstance.root,
+    span.stretchAxis ?? "z",
+    targetLength / currentLength,
+  );
+  spanInstance.root.computeWorldMatrix(true);
+  startConnector.computeWorldMatrix(true);
+  endConnector.computeWorldMatrix(true);
+
+  if (span.alignRotation !== false) {
+    alignVector(
+      spanInstance.root,
+      endConnector
+        .getAbsolutePosition()
+        .subtract(startConnector.getAbsolutePosition()),
+      targetVector,
+    );
+    startConnector.computeWorldMatrix(true);
+  }
+
+  spanInstance.root.position.addInPlace(
+    targetStart.subtract(startConnector.getAbsolutePosition()),
+  );
+  spanInstance.root.computeWorldMatrix(true);
 }
 
 export async function loadAssetAssembly(
@@ -227,8 +354,12 @@ export async function loadAssetAssembly(
     );
   }
 
-  for (const connection of assembly.connections) {
+  for (const connection of assembly.connections ?? []) {
     applyConnection(instances, connection);
+  }
+
+  for (const span of assembly.spans ?? []) {
+    applySpan(instances, span);
   }
 }
 

@@ -436,5 +436,55 @@
       ],
       "alignRotation": false
     }
+  ],
+  "spans": [
+    {
+      "instance": "cabo-amarra",
+      "from": [
+        "guardacabo-amarra-a",
+        "rope-side"
+      ],
+      "to": [
+        "guardacabo-amarra-b",
+        "rope-side"
+      ],
+      "stretchAxis": "z"
+    },
+    {
+      "instance": "pata-boya",
+      "from": [
+        "guardacabo-pata-boya-a",
+        "rope-side"
+      ],
+      "to": [
+        "guardacabo-pata-boya-b",
+        "rope-side"
+      ],
+      "stretchAxis": "z"
+    },
+    {
+      "instance": "linea-principal",
+      "from": [
+        "guardacabo-principal-a",
+        "rope-side"
+      ],
+      "to": [
+        "guardacabo-principal-b",
+        "rope-side"
+      ],
+      "stretchAxis": "z"
+    },
+    {
+      "instance": "cadena-mallete",
+      "from": [
+        "grillete-09",
+        "pin"
+      ],
+      "to": [
+        "grillete-maestro",
+        "bow"
+      ],
+      "stretchAxis": "z"
+    }
   ]
 }
