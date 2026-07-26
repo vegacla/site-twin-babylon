@@ -10,7 +10,12 @@
     },
     {
       "id": "pata-gallo",
-      "asset": "/assets/pata-gallo/pata-gallo.glb"
+      "asset": "/assets/pata-gallo/pata-gallo.glb",
+      "rotation": [
+        1.5707963267948966,
+        0,
+        0
+      ]
     },
     {
       "id": "grillete-02",
@@ -22,7 +27,12 @@
     },
     {
       "id": "cabo-amarra",
-      "asset": "/assets/cabo-amarra/cabo-amarra.glb"
+      "asset": "/assets/cabo-amarra/cabo-amarra.glb",
+      "rotation": [
+        1.5707963267948966,
+        0,
+        0
+      ]
     },
     {
       "id": "guardacabo-amarra-b",
@@ -46,7 +56,12 @@
     },
     {
       "id": "pata-boya",
-      "asset": "/assets/pata-boya/pata-boya.glb"
+      "asset": "/assets/pata-boya/pata-boya.glb",
+      "rotation": [
+        1.5707963267948966,
+        0,
+        0
+      ]
     },
     {
       "id": "guardacabo-pata-boya-b",
@@ -82,7 +97,12 @@
     },
     {
       "id": "linea-principal",
-      "asset": "/assets/linea-principal/linea-principal.glb"
+      "asset": "/assets/linea-principal/linea-principal.glb",
+      "rotation": [
+        1.5707963267948966,
+        0,
+        0
+      ]
     },
     {
       "id": "guardacabo-principal-b",
@@ -102,7 +122,12 @@
     },
     {
       "id": "cadena-mallete",
-      "asset": "/assets/cadena-mallete/cadena-mallete.glb"
+      "asset": "/assets/cadena-mallete/cadena-mallete.glb",
+      "rotation": [
+        1.5707963267948966,
+        0,
+        0
+      ]
     },
     {
       "id": "grillete-maestro",
