@@ -1,0 +1,29 @@
+{
+  "instances": [
+    {
+      "id": "boya",
+      "asset": "/assets/boya/boya.glb",
+      "position": [0, 0, 0]
+    },
+    {
+      "id": "cabo-15m",
+      "asset": "/assets/cabo-15m-doble-guardacabo/cabo-15m-doble-guardacabo.glb",
+      "position": [0, 0, -3]
+    },
+    {
+      "id": "contrapeso",
+      "asset": "/assets/contrapeso-boya/contrapeso-boya.glb",
+      "position": [0, 0, -16]
+    }
+  ],
+  "connections": [
+    {
+      "from": ["boya", "bottom-mooring-eye"],
+      "to": ["cabo-15m", "top-hardware-side"]
+    },
+    {
+      "from": ["cabo-15m", "bottom-hardware-side"],
+      "to": ["contrapeso", "top-eye"]
+    }
+  ]
+}
