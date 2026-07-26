@@ -22,21 +22,13 @@
       "asset": "/assets/grillete/grillete.glb"
     },
     {
-      "id": "guardacabo-amarra-a",
-      "asset": "/assets/guardacabo/guardacabo.glb"
-    },
-    {
       "id": "cabo-amarra",
-      "asset": "/assets/cabo-amarra/cabo-amarra.glb",
+      "asset": "/assets/cabo-15m-doble-guardacabo/cabo-15m-doble-guardacabo.glb",
       "rotation": [
         1.5707963267948966,
         0,
         0
       ]
-    },
-    {
-      "id": "guardacabo-amarra-b",
-      "asset": "/assets/guardacabo/guardacabo.glb"
     },
     {
       "id": "grillete-03",
@@ -51,21 +43,13 @@
       "asset": "/assets/grillete/grillete.glb"
     },
     {
-      "id": "guardacabo-pata-boya-a",
-      "asset": "/assets/guardacabo/guardacabo.glb"
-    },
-    {
       "id": "pata-boya",
-      "asset": "/assets/pata-boya/pata-boya.glb",
+      "asset": "/assets/cabo-15m-doble-guardacabo/cabo-15m-doble-guardacabo.glb",
       "rotation": [
         1.5707963267948966,
         0,
         0
       ]
-    },
-    {
-      "id": "guardacabo-pata-boya-b",
-      "asset": "/assets/guardacabo/guardacabo.glb"
     },
     {
       "id": "grillete-05",
@@ -92,21 +76,13 @@
       "asset": "/assets/grillete/grillete.glb"
     },
     {
-      "id": "guardacabo-principal-a",
-      "asset": "/assets/guardacabo/guardacabo.glb"
-    },
-    {
       "id": "linea-principal",
-      "asset": "/assets/linea-principal/linea-principal.glb",
+      "asset": "/assets/cabo-15m-doble-guardacabo/cabo-15m-doble-guardacabo.glb",
       "rotation": [
         1.5707963267948966,
         0,
         0
       ]
-    },
-    {
-      "id": "guardacabo-principal-b",
-      "asset": "/assets/guardacabo/guardacabo.glb"
     },
     {
       "id": "grillete-08",
@@ -135,7 +111,12 @@
     },
     {
       "id": "muerto",
-      "asset": "/assets/muerto-ancla/muerto-ancla.glb"
+      "asset": "/assets/muerto-ancla/muerto-ancla.glb",
+      "position": [
+        0,
+        -12,
+        50
+      ]
     }
   ],
   "connections": [
@@ -178,37 +159,15 @@
         "pin"
       ],
       "to": [
-        "guardacabo-amarra-a",
-        "hardware-side"
-      ],
-      "alignRotation": false
-    },
-    {
-      "from": [
-        "guardacabo-amarra-a",
-        "rope-side"
-      ],
-      "to": [
         "cabo-amarra",
-        "start"
+        "top-hardware-side"
       ],
       "alignRotation": false
     },
     {
       "from": [
         "cabo-amarra",
-        "end"
-      ],
-      "to": [
-        "guardacabo-amarra-b",
-        "rope-side"
-      ],
-      "alignRotation": false
-    },
-    {
-      "from": [
-        "guardacabo-amarra-b",
-        "hardware-side"
+        "bottom-hardware-side"
       ],
       "to": [
         "grillete-03",
@@ -244,37 +203,15 @@
         "pin"
       ],
       "to": [
-        "guardacabo-pata-boya-a",
-        "hardware-side"
-      ],
-      "alignRotation": false
-    },
-    {
-      "from": [
-        "guardacabo-pata-boya-a",
-        "rope-side"
-      ],
-      "to": [
         "pata-boya",
-        "start"
+        "top-hardware-side"
       ],
       "alignRotation": false
     },
     {
       "from": [
         "pata-boya",
-        "end"
-      ],
-      "to": [
-        "guardacabo-pata-boya-b",
-        "rope-side"
-      ],
-      "alignRotation": false
-    },
-    {
-      "from": [
-        "guardacabo-pata-boya-b",
-        "hardware-side"
+        "bottom-hardware-side"
       ],
       "to": [
         "grillete-05",
@@ -289,14 +226,14 @@
       ],
       "to": [
         "boya-metalica",
-        "bottom-eye-2"
+        "back-eye-2"
       ],
       "alignRotation": false
     },
     {
       "from": [
         "boya-metalica",
-        "top-eye-2"
+        "front-eye-2"
       ],
       "to": [
         "grillete-06",
@@ -343,37 +280,15 @@
         "pin"
       ],
       "to": [
-        "guardacabo-principal-a",
-        "hardware-side"
-      ],
-      "alignRotation": false
-    },
-    {
-      "from": [
-        "guardacabo-principal-a",
-        "rope-side"
-      ],
-      "to": [
         "linea-principal",
-        "start"
+        "top-hardware-side"
       ],
       "alignRotation": false
     },
     {
       "from": [
         "linea-principal",
-        "end"
-      ],
-      "to": [
-        "guardacabo-principal-b",
-        "rope-side"
-      ],
-      "alignRotation": false
-    },
-    {
-      "from": [
-        "guardacabo-principal-b",
-        "hardware-side"
+        "bottom-hardware-side"
       ],
       "to": [
         "grillete-08",
@@ -416,23 +331,12 @@
     },
     {
       "from": [
-        "cadena-mallete",
-        "end"
-      ],
-      "to": [
-        "grillete-maestro",
-        "bow"
-      ],
-      "alignRotation": false
-    },
-    {
-      "from": [
-        "grillete-maestro",
-        "pin"
-      ],
-      "to": [
         "muerto",
         "top-eye"
+      ],
+      "to": [
+        "grillete-maestro",
+        "pin"
       ],
       "alignRotation": false
     }
@@ -440,37 +344,43 @@
   "spans": [
     {
       "instance": "cabo-amarra",
+      "startConnector": "top-hardware-side",
+      "endConnector": "bottom-hardware-side",
       "from": [
-        "guardacabo-amarra-a",
-        "rope-side"
+        "grillete-02",
+        "pin"
       ],
       "to": [
-        "guardacabo-amarra-b",
-        "rope-side"
+        "grillete-03",
+        "pin"
       ],
       "stretchAxis": "z"
     },
     {
       "instance": "pata-boya",
+      "startConnector": "top-hardware-side",
+      "endConnector": "bottom-hardware-side",
       "from": [
-        "guardacabo-pata-boya-a",
-        "rope-side"
+        "grillete-04",
+        "pin"
       ],
       "to": [
-        "guardacabo-pata-boya-b",
-        "rope-side"
+        "grillete-05",
+        "pin"
       ],
       "stretchAxis": "z"
     },
     {
       "instance": "linea-principal",
+      "startConnector": "top-hardware-side",
+      "endConnector": "bottom-hardware-side",
       "from": [
-        "guardacabo-principal-a",
-        "rope-side"
+        "grillete-07",
+        "pin"
       ],
       "to": [
-        "guardacabo-principal-b",
-        "rope-side"
+        "grillete-08",
+        "pin"
       ],
       "stretchAxis": "z"
     },
