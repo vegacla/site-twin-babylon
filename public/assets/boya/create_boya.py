@@ -95,7 +95,7 @@ bottom_lug = bpy.data.objects.new("centered lower triangular lug", lug_mesh)
 bpy.context.collection.objects.link(bottom_lug)
 bottom_lug.data.materials.append(metal)
 solid = bottom_lug.modifiers.new("lug thickness", "SOLIDIFY")
-solid.thickness = 0.085
+solid.thickness = 0.035
 solid.offset = 0
 bpy.context.view_layer.objects.active = bottom_lug
 bpy.ops.object.modifier_apply(modifier=solid.name)
@@ -110,12 +110,12 @@ bpy.context.view_layer.objects.active = bottom_lug
 bpy.ops.object.modifier_apply(modifier=hole_boolean.name)
 bpy.data.objects.remove(hole_cutter, do_unlink=True)
 
-bpy.ops.mesh.primitive_torus_add(major_radius=0.047, minor_radius=0.006, major_segments=40, minor_segments=8, location=(0, -0.045, -1.135), rotation=(radians(90), 0, 0))
+bpy.ops.mesh.primitive_torus_add(major_radius=0.047, minor_radius=0.006, major_segments=40, minor_segments=8, location=(0, -0.020, -1.135), rotation=(radians(90), 0, 0))
 hole_rim = bpy.context.object
 hole_rim.name = "thin centered lower lug rim"
 hole_rim.data.materials.append(metal)
 
-bpy.ops.object.empty_add(type="ARROWS", location=(0, -0.045, -1.135), rotation=(radians(90), 0, 0))
+bpy.ops.object.empty_add(type="ARROWS", location=(0, 0, -1.135), rotation=(radians(90), 0, 0))
 connector = bpy.context.object
 connector.name = "CONNECTOR__bottom-mooring-eye"
 connector.empty_display_size = 0.18

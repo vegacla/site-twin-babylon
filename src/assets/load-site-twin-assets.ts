@@ -82,16 +82,11 @@ export async function loadSiteTwinAssets(
       url: "/assets/flotador/flotador.glb",
       position: new Vector3(-12, 0, headZ - 5),
     }),
-    loadAsset(scene, rendering, {
-      name: "site-twin-boya",
-      url: "/assets/boya/boya.glb",
-      position: new Vector3(12, 0, headZ - 8),
-    }),
     loadAssetAssemblyFromUrl(
       scene,
       rendering,
       "/assets/assemblies/boya-contrapeso.json",
-      new Vector3(22, 0, headZ - 8),
+      new Vector3(0, 0, headZ - 8),
     ),
   ]);
 }

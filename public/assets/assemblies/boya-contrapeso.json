@@ -8,7 +8,8 @@
     {
       "id": "cabo-15m",
       "asset": "/assets/cabo-15m-doble-guardacabo/cabo-15m-doble-guardacabo.glb",
-      "position": [0, 0, -3]
+      "position": [0, 0, -3],
+      "rotation": [0, 1.5707963267948966, 0]
     },
     {
       "id": "contrapeso",
