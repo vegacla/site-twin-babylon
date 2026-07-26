@@ -1,0 +1,16 @@
+node_modules/
+dist/
+
+.env
+.env.*
+!.env.example
+
+.tmp/
+.commandcode/
+
+*.log
+*.err.log
+*.blend[0-9]
+
+.DS_Store
+Thumbs.db

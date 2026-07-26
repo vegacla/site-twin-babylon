@@ -1,0 +1,222 @@
+import "@babylonjs/loaders/glTF";
+
+import {
+  Mesh,
+  Scene,
+  SceneLoader,
+  TransformNode,
+  Vector3,
+} from "@babylonjs/core";
+
+import { registerMesh } from "../rendering/render-registration";
+import type { RenderingServices } from "../rendering/render-registration";
+
+type Vector3Tuple = readonly [number, number, number];
+
+interface AssemblyInstanceSpec {
+  id: string;
+  asset: string;
+  position?: Vector3Tuple;
+  rotation?: Vector3Tuple;
+  scale?: number;
+}
+
+interface AssemblyConnectionSpec {
+  from: readonly [instanceId: string, connectorId: string];
+  to: readonly [instanceId: string, connectorId: string];
+}
+
+interface AssetAssemblySpec {
+  instances: AssemblyInstanceSpec[];
+  connections: AssemblyConnectionSpec[];
+}
+
+interface LoadedAssemblyInstance {
+  root: TransformNode;
+  connectors: Map<string, TransformNode>;
+}
+
+function vectorFromTuple(
+  value: Vector3Tuple | undefined,
+): Vector3 {
+  return value
+    ? new Vector3(value[0], value[1], value[2])
+    : Vector3.Zero();
+}
+
+function connectorIdFromNodeName(name: string): string | null {
+  return name.startsWith("CONNECTOR__")
+    ? name.slice("CONNECTOR__".length)
+    : null;
+}
+
+async function loadAssemblyInstance(
+  scene: Scene,
+  rendering: RenderingServices,
+  spec: AssemblyInstanceSpec,
+  origin: Vector3,
+): Promise<LoadedAssemblyInstance> {
+  const loaded = await SceneLoader.ImportMeshAsync(
+    "",
+    spec.asset,
+    "",
+    scene,
+  );
+
+  const root = new TransformNode(spec.id, scene);
+
+  root.position = origin.add(vectorFromTuple(spec.position));
+
+  const rotation = vectorFromTuple(spec.rotation);
+  root.rotation.set(rotation.x, rotation.y, rotation.z);
+
+  if (spec.scale !== undefined) {
+    root.scaling.setAll(spec.scale);
+  }
+
+  const connectors = new Map<string, TransformNode>();
+
+  for (const node of loaded.transformNodes) {
+    if (!node.parent) {
+      node.parent = root;
+    }
+
+    const connectorId = connectorIdFromNodeName(node.name);
+    if (connectorId) {
+      connectors.set(connectorId, node);
+    }
+  }
+
+  for (const mesh of loaded.meshes) {
+    if (!mesh.parent) {
+      mesh.parent = root;
+    }
+
+    const connectorId = connectorIdFromNodeName(mesh.name);
+    if (connectorId) {
+      connectors.set(connectorId, mesh);
+    }
+
+    if (mesh instanceof Mesh) {
+      registerMesh(mesh, {
+        shadows: true,
+        collisions: true,
+      }, rendering);
+    }
+  }
+
+  root.computeWorldMatrix(true);
+
+  return { root, connectors };
+}
+
+function getRequiredInstance(
+  instances: Map<string, LoadedAssemblyInstance>,
+  instanceId: string,
+): LoadedAssemblyInstance {
+  const instance = instances.get(instanceId);
+
+  if (!instance) {
+    throw new Error(`Assembly instance not found: ${instanceId}`);
+  }
+
+  return instance;
+}
+
+function getRequiredConnector(
+  instance: LoadedAssemblyInstance,
+  instanceId: string,
+  connectorId: string,
+): TransformNode {
+  const connector = instance.connectors.get(connectorId);
+
+  if (!connector) {
+    throw new Error(
+      `Connector not found: ${instanceId}.${connectorId}`,
+    );
+  }
+
+  return connector;
+}
+
+function applyConnection(
+  instances: Map<string, LoadedAssemblyInstance>,
+  connection: AssemblyConnectionSpec,
+): void {
+  const [fromInstanceId, fromConnectorId] = connection.from;
+  const [toInstanceId, toConnectorId] = connection.to;
+
+  const fromInstance = getRequiredInstance(
+    instances,
+    fromInstanceId,
+  );
+  const toInstance = getRequiredInstance(
+    instances,
+    toInstanceId,
+  );
+
+  const fromConnector = getRequiredConnector(
+    fromInstance,
+    fromInstanceId,
+    fromConnectorId,
+  );
+  const toConnector = getRequiredConnector(
+    toInstance,
+    toInstanceId,
+    toConnectorId,
+  );
+
+  fromConnector.computeWorldMatrix(true);
+  toConnector.computeWorldMatrix(true);
+
+  const delta = fromConnector
+    .getAbsolutePosition()
+    .subtract(toConnector.getAbsolutePosition());
+
+  toInstance.root.position.addInPlace(delta);
+  toInstance.root.computeWorldMatrix(true);
+}
+
+export async function loadAssetAssembly(
+  scene: Scene,
+  rendering: RenderingServices,
+  assembly: AssetAssemblySpec,
+  origin = Vector3.Zero(),
+): Promise<void> {
+  const instances = new Map<string, LoadedAssemblyInstance>();
+
+  for (const instanceSpec of assembly.instances) {
+    instances.set(
+      instanceSpec.id,
+      await loadAssemblyInstance(
+        scene,
+        rendering,
+        instanceSpec,
+        origin,
+      ),
+    );
+  }
+
+  for (const connection of assembly.connections) {
+    applyConnection(instances, connection);
+  }
+}
+
+export async function loadAssetAssemblyFromUrl(
+  scene: Scene,
+  rendering: RenderingServices,
+  url: string,
+  origin = Vector3.Zero(),
+): Promise<void> {
+  const response = await fetch(url);
+
+  if (!response.ok) {
+    throw new Error(
+      `Failed to load assembly ${url}: ${response.status}`,
+    );
+  }
+
+  const assembly = (await response.json()) as AssetAssemblySpec;
+
+  await loadAssetAssembly(scene, rendering, assembly, origin);
+}
