@@ -57,7 +57,12 @@
     },
     {
       "id": "boya-metalica",
-      "asset": "/assets/boya-cilindrica-acero-5000l/boya-cilindrica-acero-5000l.glb"
+      "asset": "/assets/boya-cilindrica-acero-5000l/boya-cilindrica-acero-5000l.glb",
+      "position": [
+        0,
+        -0.25,
+        -8
+      ]
     },
     {
       "id": "grillete-06",
@@ -69,7 +74,12 @@
     },
     {
       "id": "boya-conica",
-      "asset": "/assets/boya/boya.glb"
+      "asset": "/assets/boya/boya.glb",
+      "position": [
+        0,
+        0,
+        -20
+      ]
     },
     {
       "id": "grillete-07",
@@ -115,7 +125,7 @@
       "position": [
         0,
         -12,
-        50
+        -55
       ]
     }
   ],
@@ -221,12 +231,12 @@
     },
     {
       "from": [
-        "grillete-05",
-        "bow"
-      ],
-      "to": [
         "boya-metalica",
         "back-eye-2"
+      ],
+      "to": [
+        "grillete-05",
+        "bow"
       ],
       "alignRotation": false
     },
@@ -243,23 +253,12 @@
     },
     {
       "from": [
-        "grillete-06",
-        "pin"
-      ],
-      "to": [
-        "pulguera-boya",
-        "top-eye"
-      ],
-      "alignRotation": false
-    },
-    {
-      "from": [
-        "pulguera-boya",
-        "left-eye"
-      ],
-      "to": [
         "boya-conica",
         "bottom-mooring-eye"
+      ],
+      "to": [
+        "pulguera-boya",
+        "left-eye"
       ],
       "alignRotation": false
     },
