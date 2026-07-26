@@ -85,8 +85,8 @@ export async function loadSiteTwinAssets(
     loadAssetAssemblyFromUrl(
       scene,
       rendering,
-      "/assets/assemblies/boya-contrapeso.json",
-      new Vector3(0, 0, headZ - 8),
+      "/assets/assemblies/module-to-deadweight.json",
+      new Vector3(0, 0, headZ - 12),
     ),
   ]);
 }

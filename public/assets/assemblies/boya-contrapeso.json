@@ -20,11 +20,13 @@
   "connections": [
     {
       "from": ["boya", "bottom-mooring-eye"],
-      "to": ["cabo-15m", "top-hardware-side"]
+      "to": ["cabo-15m", "top-hardware-side"],
+      "alignRotation": false
     },
     {
       "from": ["cabo-15m", "bottom-hardware-side"],
-      "to": ["contrapeso", "top-eye"]
+      "to": ["contrapeso", "top-eye"],
+      "alignRotation": false
     }
   ]
 }

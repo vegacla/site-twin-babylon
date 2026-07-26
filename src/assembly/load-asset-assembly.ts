@@ -2,6 +2,7 @@ import "@babylonjs/loaders/glTF";
 
 import {
   Mesh,
+  Quaternion,
   Scene,
   SceneLoader,
   TransformNode,
@@ -24,6 +25,7 @@ interface AssemblyInstanceSpec {
 interface AssemblyConnectionSpec {
   from: readonly [instanceId: string, connectorId: string];
   to: readonly [instanceId: string, connectorId: string];
+  alignRotation?: boolean;
 }
 
 interface AssetAssemblySpec {
@@ -48,6 +50,20 @@ function connectorIdFromNodeName(name: string): string | null {
   return name.startsWith("CONNECTOR__")
     ? name.slice("CONNECTOR__".length)
     : null;
+}
+
+function worldRotationOf(node: TransformNode): Quaternion {
+  const scale = Vector3.Zero();
+  const rotation = Quaternion.Identity();
+  const position = Vector3.Zero();
+
+  node.computeWorldMatrix(true).decompose(
+    scale,
+    rotation,
+    position,
+  );
+
+  return rotation.normalize();
 }
 
 async function loadAssemblyInstance(
@@ -168,6 +184,20 @@ function applyConnection(
 
   fromConnector.computeWorldMatrix(true);
   toConnector.computeWorldMatrix(true);
+
+  if (connection.alignRotation !== false) {
+    const fromRotation = worldRotationOf(fromConnector);
+    const toRotation = worldRotationOf(toConnector);
+    const rootRotation = worldRotationOf(toInstance.root);
+    const deltaRotation = fromRotation.multiply(
+      toRotation.invert(),
+    );
+
+    toInstance.root.rotationQuaternion =
+      deltaRotation.multiply(rootRotation);
+    toInstance.root.computeWorldMatrix(true);
+    toConnector.computeWorldMatrix(true);
+  }
 
   const delta = fromConnector
     .getAbsolutePosition()
