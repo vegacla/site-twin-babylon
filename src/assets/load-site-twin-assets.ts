@@ -86,7 +86,7 @@ export async function loadSiteTwinAssets(
       scene,
       rendering,
       "/assets/assemblies/module-to-deadweight.json",
-      new Vector3(0, 0, headZ - 12),
+      new Vector3(0, 0.5, headZ),
     ),
   ]);
 }
