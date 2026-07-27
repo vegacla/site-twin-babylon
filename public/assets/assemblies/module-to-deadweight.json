@@ -382,18 +382,6 @@
         "pin"
       ],
       "stretchAxis": "z"
-    },
-    {
-      "instance": "cadena-mallete",
-      "from": [
-        "grillete-09",
-        "pin"
-      ],
-      "to": [
-        "grillete-maestro",
-        "bow"
-      ],
-      "stretchAxis": "z"
     }
   ]
 }
