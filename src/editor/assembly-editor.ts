@@ -4,6 +4,7 @@ import {
   PointerEventTypes,
   Scene,
   TransformNode,
+  Vector3,
 } from "@babylonjs/core";
 
 import type {
@@ -22,12 +23,13 @@ export class AssemblyEditor {
   private readonly panel: HTMLDivElement;
   private readonly selectedLabel: HTMLDivElement;
   private readonly transformText: HTMLPreElement;
+  private readonly status: HTMLDivElement;
   private readonly pointerObserver;
   private readonly renderObserver;
 
   constructor(
     private readonly scene: Scene,
-    assembly: LoadedAssetAssembly,
+    private readonly assembly: LoadedAssetAssembly,
   ) {
     this.gizmos = new GizmoManager(scene);
     this.gizmos.usePointerToAttachGizmos = false;
@@ -49,6 +51,10 @@ export class AssemblyEditor {
     this.transformText = this.getPanelElement(
       "[data-transform]",
       HTMLPreElement,
+    );
+    this.status = this.getPanelElement(
+      "[data-status]",
+      HTMLDivElement,
     );
     document.body.appendChild(this.panel);
 
@@ -93,11 +99,14 @@ export class AssemblyEditor {
         <button type="button" data-mode="position">Mover</button>
         <button type="button" data-mode="rotation">Rotar</button>
         <button type="button" data-mode="scale">Escalar</button>
+        <button type="button" data-action="copy-json">Copiar JSON</button>
+        <button type="button" data-action="download-json">Descargar JSON</button>
       </div>
       <div class="assembly-editor-selected" data-selected>Sin seleccion</div>
       <pre data-transform>position: -
 rotation: -
 scale: -</pre>
+      <div class="assembly-editor-status" data-status></div>
     `;
 
     panel.addEventListener("click", (event) => {
@@ -106,6 +115,16 @@ scale: -</pre>
 
       if (target.dataset.action === "toggle") {
         this.setEnabled(!this.enabled);
+        return;
+      }
+
+      if (target.dataset.action === "copy-json") {
+        void this.copyJson();
+        return;
+      }
+
+      if (target.dataset.action === "download-json") {
+        this.downloadJson();
         return;
       }
 
@@ -205,5 +224,78 @@ scale: -</pre>
       vector.y.toFixed(3),
       vector.z.toFixed(3),
     ].join(", ");
+  }
+
+  private exportAssemblyJson(): string {
+    const spec = structuredClone(this.assembly.spec);
+
+    for (const instanceSpec of spec.instances) {
+      const instance = this.assembly.instances.get(
+        instanceSpec.id,
+      );
+      if (!instance) continue;
+
+      const rotation =
+        instance.root.rotationQuaternion?.toEulerAngles() ??
+        instance.root.rotation;
+      const localPosition =
+        instance.root.position.subtract(this.assembly.origin);
+
+      instanceSpec.position =
+        this.vectorTuple(localPosition);
+      instanceSpec.rotation =
+        this.vectorTuple(rotation);
+      instanceSpec.scale =
+        this.vectorTuple(instance.root.scaling);
+    }
+
+    return `${JSON.stringify(spec, null, 2)}\n`;
+  }
+
+  private vectorTuple(vector: Vector3): [number, number, number] {
+    return [
+      this.round(vector.x),
+      this.round(vector.y),
+      this.round(vector.z),
+    ];
+  }
+
+  private round(value: number): number {
+    return Math.round(value * 10000) / 10000;
+  }
+
+  private async copyJson(): Promise<void> {
+    const json = this.exportAssemblyJson();
+
+    try {
+      await navigator.clipboard.writeText(json);
+      this.setStatus("JSON copiado");
+    } catch {
+      this.setStatus("No se pudo copiar");
+    }
+  }
+
+  private downloadJson(): void {
+    const blob = new Blob(
+      [this.exportAssemblyJson()],
+      { type: "application/json" },
+    );
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "module-to-deadweight.json";
+    link.click();
+    URL.revokeObjectURL(url);
+    this.setStatus("JSON descargado");
+  }
+
+  private setStatus(message: string): void {
+    this.status.textContent = message;
+    window.setTimeout(() => {
+      if (this.status.textContent === message) {
+        this.status.textContent = "";
+      }
+    }, 2500);
   }
 }

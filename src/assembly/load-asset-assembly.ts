@@ -20,7 +20,7 @@ export interface AssemblyInstanceSpec {
   asset: string;
   position?: Vector3Tuple;
   rotation?: Vector3Tuple;
-  scale?: number;
+  scale?: number | Vector3Tuple;
 }
 
 export interface AssemblyConnectionSpec {
@@ -78,6 +78,12 @@ function vectorFromTuple(
     : Vector3.Zero();
 }
 
+function isVector3Tuple(
+  value: number | Vector3Tuple | undefined,
+): value is Vector3Tuple {
+  return Array.isArray(value);
+}
+
 function connectorIdFromNodeName(name: string): string | null {
   return name.startsWith("CONNECTOR__")
     ? name.slice("CONNECTOR__".length)
@@ -118,7 +124,9 @@ async function loadAssemblyInstance(
   const rotation = vectorFromTuple(spec.rotation);
   root.rotation.set(rotation.x, rotation.y, rotation.z);
 
-  if (spec.scale !== undefined) {
+  if (isVector3Tuple(spec.scale)) {
+    root.scaling.copyFrom(vectorFromTuple(spec.scale));
+  } else if (spec.scale !== undefined) {
     root.scaling.setAll(spec.scale);
   }
 

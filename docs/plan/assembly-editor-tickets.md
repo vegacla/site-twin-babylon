@@ -38,4 +38,4 @@ Tarea: agregar botón para copiar/descargar el JSON actualizado del ensamblaje.
 
 Validación: el JSON exportado contiene los cambios de transformación de las instancias editadas.
 
-Estado: abierto.
+Estado: cerrado.

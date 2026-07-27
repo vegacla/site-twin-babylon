@@ -49,7 +49,8 @@ body {
 }
 
 .assembly-editor-toolbar {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 6px;
 }
 
@@ -79,4 +80,10 @@ body {
   margin: 0;
   font: 12px/1.45 ui-monospace, SFMono-Regular, Consolas, monospace;
   color: rgb(255 255 255 / 86%);
+}
+
+.assembly-editor-status {
+  min-height: 16px;
+  font-size: 12px;
+  color: rgb(255 255 255 / 72%);
 }
