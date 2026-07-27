@@ -107,15 +107,6 @@
       "asset": "/assets/grillete/grillete.glb"
     },
     {
-      "id": "cadena-mallete",
-      "asset": "/assets/cadena-mallete/cadena-mallete.glb",
-      "rotation": [
-        1.5707963267948966,
-        0,
-        0
-      ]
-    },
-    {
       "id": "grillete-maestro",
       "asset": "/assets/grillete-maestro/grillete-maestro.glb"
     },
@@ -319,28 +310,6 @@
     },
     {
       "from": [
-        "grillete-09",
-        "bow"
-      ],
-      "to": [
-        "cadena-mallete",
-        "start"
-      ],
-      "alignRotation": false
-    },
-    {
-      "from": [
-        "cadena-mallete",
-        "end"
-      ],
-      "to": [
-        "grillete-maestro",
-        "bow"
-      ],
-      "alignRotation": false
-    },
-    {
-      "from": [
         "muerto",
         "top-eye"
       ],
@@ -393,6 +362,25 @@
         "bow"
       ],
       "stretchAxis": "z"
+    }
+  ],
+  "repeatedSpans": [
+    {
+      "id": "cadena-mallete",
+      "asset": "/assets/cadena-mallete/cadena-mallete.glb",
+      "from": [
+        "grillete-09",
+        "bow"
+      ],
+      "to": [
+        "grillete-maestro",
+        "bow"
+      ],
+      "rotation": [
+        1.5707963267948966,
+        0,
+        0
+      ]
     }
   ]
 }

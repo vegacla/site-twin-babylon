@@ -42,10 +42,21 @@ interface AssemblySpanSpec {
   endOffset?: Vector3Tuple;
 }
 
+interface AssemblyRepeatedSpanSpec {
+  id: string;
+  asset: string;
+  from: readonly [instanceId: string, connectorId: string];
+  to: readonly [instanceId: string, connectorId: string];
+  startConnector?: string;
+  endConnector?: string;
+  rotation?: Vector3Tuple;
+}
+
 interface AssetAssemblySpec {
   instances: AssemblyInstanceSpec[];
   connections?: AssemblyConnectionSpec[];
   spans?: AssemblySpanSpec[];
+  repeatedSpans?: AssemblyRepeatedSpanSpec[];
 }
 
 interface LoadedAssemblyInstance {
@@ -334,6 +345,107 @@ function applySpan(
   spanInstance.root.computeWorldMatrix(true);
 }
 
+async function applyRepeatedSpan(
+  scene: Scene,
+  rendering: RenderingServices,
+  instances: Map<string, LoadedAssemblyInstance>,
+  span: AssemblyRepeatedSpanSpec,
+): Promise<void> {
+  const [fromInstanceId, fromConnectorId] = span.from;
+  const [toInstanceId, toConnectorId] = span.to;
+  const fromConnector = getRequiredConnector(
+    getRequiredInstance(instances, fromInstanceId),
+    fromInstanceId,
+    fromConnectorId,
+  );
+  const toConnector = getRequiredConnector(
+    getRequiredInstance(instances, toInstanceId),
+    toInstanceId,
+    toConnectorId,
+  );
+  const targetStart = fromConnector.getAbsolutePosition();
+  const targetEnd = toConnector.getAbsolutePosition();
+  const targetVector = targetEnd.subtract(targetStart);
+  const targetLength = targetVector.length();
+
+  if (targetLength === 0) {
+    return;
+  }
+
+  const segment = await loadAssemblyInstance(
+    scene,
+    rendering,
+    {
+      id: `${span.id}-01`,
+      asset: span.asset,
+      rotation: span.rotation,
+    },
+    Vector3.Zero(),
+  );
+  const startConnector = getRequiredConnector(
+    segment,
+    segment.root.name,
+    span.startConnector ?? "start",
+  );
+  const endConnector = getRequiredConnector(
+    segment,
+    segment.root.name,
+    span.endConnector ?? "end",
+  );
+  const segmentVector = endConnector
+    .getAbsolutePosition()
+    .subtract(startConnector.getAbsolutePosition());
+  const segmentLength = segmentVector.length();
+
+  if (segmentLength === 0) {
+    return;
+  }
+
+  const count = Math.max(1, Math.ceil(targetLength / segmentLength));
+  const direction = targetVector.normalize();
+  const step = targetLength / count;
+
+  for (let index = 0; index < count; index += 1) {
+    const current = index === 0
+      ? segment
+      : await loadAssemblyInstance(
+        scene,
+        rendering,
+        {
+          id: `${span.id}-${String(index + 1).padStart(2, "0")}`,
+          asset: span.asset,
+          rotation: span.rotation,
+        },
+        Vector3.Zero(),
+      );
+    const currentStart = getRequiredConnector(
+      current,
+      current.root.name,
+      span.startConnector ?? "start",
+    );
+    const currentEnd = getRequiredConnector(
+      current,
+      current.root.name,
+      span.endConnector ?? "end",
+    );
+
+    alignVector(
+      current.root,
+      currentEnd
+        .getAbsolutePosition()
+        .subtract(currentStart.getAbsolutePosition()),
+      targetVector,
+    );
+    currentStart.computeWorldMatrix(true);
+    current.root.position.addInPlace(
+      targetStart
+        .add(direction.scale(index * step))
+        .subtract(currentStart.getAbsolutePosition()),
+    );
+    current.root.computeWorldMatrix(true);
+  }
+}
+
 export async function loadAssetAssembly(
   scene: Scene,
   rendering: RenderingServices,
@@ -360,6 +472,10 @@ export async function loadAssetAssembly(
 
   for (const span of assembly.spans ?? []) {
     applySpan(instances, span);
+  }
+
+  for (const span of assembly.repeatedSpans ?? []) {
+    await applyRepeatedSpan(scene, rendering, instances, span);
   }
 }
 
