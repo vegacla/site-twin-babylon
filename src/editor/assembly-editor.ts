@@ -27,6 +27,8 @@ export class AssemblyEditor {
   private readonly status: HTMLDivElement;
   private readonly pointerObserver;
   private readonly renderObserver;
+  private lastSavedJson = "";
+  private autosaveTimer: number | undefined;
 
   constructor(
     private readonly scene: Scene,
@@ -60,6 +62,7 @@ export class AssemblyEditor {
       HTMLDivElement,
     );
     document.body.appendChild(this.panel);
+    this.lastSavedJson = this.exportAssemblyJson();
 
     this.pointerObserver =
       scene.onPointerObservable.add((event) => {
@@ -79,6 +82,7 @@ export class AssemblyEditor {
     this.renderObserver =
       scene.onBeforeRenderObservable.add(() => {
         this.updateTransformPanel();
+        this.queueAutosave();
       });
   }
 
@@ -90,6 +94,9 @@ export class AssemblyEditor {
       this.pointerObserver,
     );
     this.gizmos.dispose();
+    if (this.autosaveTimer !== undefined) {
+      window.clearTimeout(this.autosaveTimer);
+    }
     this.panel.remove();
   }
 
@@ -309,5 +316,41 @@ scale: -</pre>
         this.status.textContent = "";
       }
     }, 2500);
+  }
+
+  private queueAutosave(): void {
+    if (!this.enabled || !this.selected) return;
+
+    const json = this.exportAssemblyJson();
+    if (json === this.lastSavedJson) return;
+
+    if (this.autosaveTimer !== undefined) {
+      window.clearTimeout(this.autosaveTimer);
+    }
+
+    this.autosaveTimer = window.setTimeout(() => {
+      void this.saveJson(json);
+    }, 700);
+  }
+
+  private async saveJson(json: string): Promise<void> {
+    try {
+      const response = await fetch("/__assembly-editor/save", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: json,
+      });
+
+      if (!response.ok) {
+        throw new Error(`Save failed: ${response.status}`);
+      }
+
+      this.lastSavedJson = json;
+      this.setStatus("JSON guardado");
+    } catch {
+      this.setStatus("No se pudo guardar");
+    }
   }
 }
