@@ -32,17 +32,11 @@ const assetIds = [
   "pulguera",
 ];
 
-const thumbnails = new Map<string, string>([
-  ["boya", "/assets/boya/boya-render.png"],
-  ["flotador", "/assets/flotador/flotador-render.png"],
-  ["ponton", "/assets/ponton/ponton-render.png"],
-]);
-
 export const editorAssets: EditorAsset[] = assetIds.map(
   (id) => ({
     id,
     label: id.replaceAll("-", " "),
     url: `/assets/${id}/${id}.glb`,
-    thumbnail: thumbnails.get(id),
+    thumbnail: `/assets/${id}/${id}-render.png`,
   }),
 );
