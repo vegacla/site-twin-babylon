@@ -14,7 +14,7 @@ Tarea: modificar el loader para retornar las instancias cargadas y una copia edi
 
 Validación: `pnpm build` pasa y `loadSiteTwinAssets` puede recibir el resultado del ensamblaje.
 
-Estado: abierto.
+Estado: cerrado.
 
 ## Ticket 3: Selección y gizmos
 

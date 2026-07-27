@@ -11,7 +11,12 @@ import {
 import type { ModuleLayout } from "../module/module-layout";
 import { registerMesh } from "../rendering/render-registration";
 import type { RenderingServices } from "../rendering/render-registration";
-import { loadAssetAssemblyFromUrl } from "../assembly/load-asset-assembly";
+import {
+  loadAssetAssemblyFromUrl,
+} from "../assembly/load-asset-assembly";
+import type {
+  LoadedAssetAssembly,
+} from "../assembly/load-asset-assembly";
 
 interface SiteTwinAsset {
   name: string;
@@ -66,10 +71,10 @@ export async function loadSiteTwinAssets(
   scene: Scene,
   layout: ModuleLayout,
   rendering: RenderingServices,
-): Promise<void> {
+): Promise<LoadedAssetAssembly> {
   const headZ = layout.minZ;
 
-  await Promise.all([
+  const [, , assembly] = await Promise.all([
     loadAsset(scene, rendering, {
       name: "site-twin-ponton",
       url: "/assets/ponton/ponton.glb",
@@ -89,4 +94,6 @@ export async function loadSiteTwinAssets(
       new Vector3(0, 0.5, headZ),
     ),
   ]);
+
+  return assembly;
 }

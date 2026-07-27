@@ -15,7 +15,7 @@ import type { RenderingServices } from "../rendering/render-registration";
 type Vector3Tuple = readonly [number, number, number];
 type StretchAxis = "x" | "y" | "z";
 
-interface AssemblyInstanceSpec {
+export interface AssemblyInstanceSpec {
   id: string;
   asset: string;
   position?: Vector3Tuple;
@@ -23,14 +23,14 @@ interface AssemblyInstanceSpec {
   scale?: number;
 }
 
-interface AssemblyConnectionSpec {
+export interface AssemblyConnectionSpec {
   from: readonly [instanceId: string, connectorId: string];
   to: readonly [instanceId: string, connectorId: string];
   alignRotation?: boolean;
   offset?: Vector3Tuple;
 }
 
-interface AssemblySpanSpec {
+export interface AssemblySpanSpec {
   instance: string;
   startConnector?: string;
   endConnector?: string;
@@ -42,7 +42,7 @@ interface AssemblySpanSpec {
   endOffset?: Vector3Tuple;
 }
 
-interface AssemblyRepeatedSpanSpec {
+export interface AssemblyRepeatedSpanSpec {
   id: string;
   asset: string;
   from: readonly [instanceId: string, connectorId: string];
@@ -52,16 +52,22 @@ interface AssemblyRepeatedSpanSpec {
   rotation?: Vector3Tuple;
 }
 
-interface AssetAssemblySpec {
+export interface AssetAssemblySpec {
   instances: AssemblyInstanceSpec[];
   connections?: AssemblyConnectionSpec[];
   spans?: AssemblySpanSpec[];
   repeatedSpans?: AssemblyRepeatedSpanSpec[];
 }
 
-interface LoadedAssemblyInstance {
+export interface LoadedAssemblyInstance {
   root: TransformNode;
   connectors: Map<string, TransformNode>;
+}
+
+export interface LoadedAssetAssembly {
+  spec: AssetAssemblySpec;
+  origin: Vector3;
+  instances: Map<string, LoadedAssemblyInstance>;
 }
 
 function vectorFromTuple(
@@ -451,7 +457,7 @@ export async function loadAssetAssembly(
   rendering: RenderingServices,
   assembly: AssetAssemblySpec,
   origin = Vector3.Zero(),
-): Promise<void> {
+): Promise<LoadedAssetAssembly> {
   const instances = new Map<string, LoadedAssemblyInstance>();
 
   for (const instanceSpec of assembly.instances) {
@@ -477,6 +483,12 @@ export async function loadAssetAssembly(
   for (const span of assembly.repeatedSpans ?? []) {
     await applyRepeatedSpan(scene, rendering, instances, span);
   }
+
+  return {
+    spec: assembly,
+    origin,
+    instances,
+  };
 }
 
 export async function loadAssetAssemblyFromUrl(
@@ -484,7 +496,7 @@ export async function loadAssetAssemblyFromUrl(
   rendering: RenderingServices,
   url: string,
   origin = Vector3.Zero(),
-): Promise<void> {
+): Promise<LoadedAssetAssembly> {
   const response = await fetch(url);
 
   if (!response.ok) {
@@ -495,5 +507,5 @@ export async function loadAssetAssemblyFromUrl(
 
   const assembly = (await response.json()) as AssetAssemblySpec;
 
-  await loadAssetAssembly(scene, rendering, assembly, origin);
+  return loadAssetAssembly(scene, rendering, assembly, origin);
 }
