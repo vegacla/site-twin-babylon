@@ -2,15 +2,12 @@
   "instances": [
     {
       "id": "oreja",
-      "asset": "/assets/oreja-cercha/oreja-cercha.glb"
-    },
-    {
-      "id": "grillete-01",
-      "asset": "/assets/grillete/grillete.glb"
-    },
-    {
-      "id": "pata-gallo",
-      "asset": "/assets/pata-gallo/pata-gallo.glb",
+      "asset": "/assets/oreja-cercha/oreja-cercha.glb",
+      "position": [
+        0,
+        0.35,
+        -0.45
+      ],
       "rotation": [
         1.5707963267948966,
         0,
@@ -18,7 +15,7 @@
       ]
     },
     {
-      "id": "grillete-02",
+      "id": "grillete-01",
       "asset": "/assets/grillete/grillete.glb"
     },
     {
@@ -100,7 +97,12 @@
     },
     {
       "id": "destorcedor",
-      "asset": "/assets/destorcedor/destorcedor.glb"
+      "asset": "/assets/destorcedor/destorcedor.glb",
+      "position": [
+        0,
+        -92,
+        -50
+      ]
     },
     {
       "id": "grillete-09",
@@ -135,28 +137,6 @@
     {
       "from": [
         "grillete-01",
-        "pin"
-      ],
-      "to": [
-        "pata-gallo",
-        "common-eye"
-      ],
-      "alignRotation": false
-    },
-    {
-      "from": [
-        "pata-gallo",
-        "left-eye"
-      ],
-      "to": [
-        "grillete-02",
-        "bow"
-      ],
-      "alignRotation": false
-    },
-    {
-      "from": [
-        "grillete-02",
         "pin"
       ],
       "to": [
@@ -277,23 +257,12 @@
     },
     {
       "from": [
-        "linea-principal",
-        "bottom-hardware-side"
-      ],
-      "to": [
-        "grillete-08",
-        "bow"
-      ],
-      "alignRotation": false
-    },
-    {
-      "from": [
-        "grillete-08",
-        "pin"
-      ],
-      "to": [
         "destorcedor",
         "top-eye"
+      ],
+      "to": [
+        "grillete-08",
+        "pin"
       ],
       "alignRotation": false
     },
@@ -326,7 +295,7 @@
       "startConnector": "top-hardware-side",
       "endConnector": "bottom-hardware-side",
       "from": [
-        "grillete-02",
+        "grillete-01",
         "pin"
       ],
       "to": [
