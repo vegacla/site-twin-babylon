@@ -227,6 +227,8 @@ export function createApp(
       assemblyEditor = new AssemblyEditor(
         scene,
         assembly,
+        camera,
+        canvas,
       );
     },
   );

@@ -1,4 +1,5 @@
 import {
+  Camera,
   GizmoManager,
   Node,
   PointerEventTypes,
@@ -30,6 +31,8 @@ export class AssemblyEditor {
   constructor(
     private readonly scene: Scene,
     private readonly assembly: LoadedAssetAssembly,
+    private readonly camera: Camera,
+    private readonly canvas: HTMLCanvasElement,
   ) {
     this.gizmos = new GizmoManager(scene);
     this.gizmos.usePointerToAttachGizmos = false;
@@ -141,6 +144,15 @@ scale: -</pre>
   private setEnabled(enabled: boolean): void {
     this.enabled = enabled;
     this.panel.classList.toggle("is-active", enabled);
+
+    if (enabled) {
+      if (document.pointerLockElement === this.canvas) {
+        document.exitPointerLock();
+      }
+      this.camera.detachControl();
+    } else {
+      this.camera.attachControl(this.canvas, true);
+    }
 
     if (!enabled) {
       this.selected = null;
