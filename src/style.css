@@ -40,11 +40,17 @@ body {
   position: fixed;
   top: 16px;
   right: 16px;
-  display: flex;
+  display: grid;
   gap: 6px;
   padding: 8px;
   background: rgb(0 0 0 / 55%);
   border-radius: 8px;
+  color: white;
+}
+
+.assembly-editor-toolbar {
+  display: flex;
+  gap: 6px;
 }
 
 #assembly-editor button {
@@ -59,4 +65,18 @@ body {
 
 #assembly-editor.is-active button[data-action="toggle"] {
   background: #1f7a4d;
+}
+
+.assembly-editor-selected {
+  max-width: 280px;
+  overflow: hidden;
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#assembly-editor pre {
+  margin: 0;
+  font: 12px/1.45 ui-monospace, SFMono-Regular, Consolas, monospace;
+  color: rgb(255 255 255 / 86%);
 }

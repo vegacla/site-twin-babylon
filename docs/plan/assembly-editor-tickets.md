@@ -30,7 +30,7 @@ Tarea: mostrar el objeto seleccionado y sus valores `position`, `rotation` y `sc
 
 Validación: al seleccionar y mover un objeto, el panel refleja los valores actuales.
 
-Estado: abierto.
+Estado: cerrado.
 
 ## Ticket 5: Exportar JSON
 
