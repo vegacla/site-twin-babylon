@@ -5,7 +5,7 @@
       "asset": "/assets/oreja-cercha/oreja-cercha.glb",
       "position": [
         0,
-        0.35,
+        0.02,
         -0.45
       ],
       "rotation": [
@@ -16,7 +16,12 @@
     },
     {
       "id": "grillete-01",
-      "asset": "/assets/grillete/grillete.glb"
+      "asset": "/assets/grillete/grillete.glb",
+      "rotation": [
+        1.5707963267948966,
+        0,
+        1.5707963267948966
+      ]
     },
     {
       "id": "cabo-amarra",
@@ -102,11 +107,30 @@
         0,
         -92,
         -50
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.35
       ]
     },
     {
       "id": "grillete-09",
       "asset": "/assets/grillete/grillete.glb"
+    },
+    {
+      "id": "cadena-mallete",
+      "asset": "/assets/cadena-mallete/cadena-mallete.glb",
+      "position": [
+        0,
+        -96,
+        -52
+      ],
+      "rotation": [
+        1.5707963267948966,
+        0.45,
+        0
+      ]
     },
     {
       "id": "grillete-maestro",
@@ -130,14 +154,14 @@
       ],
       "to": [
         "grillete-01",
-        "bow"
+        "pin"
       ],
       "alignRotation": false
     },
     {
       "from": [
         "grillete-01",
-        "pin"
+        "bow"
       ],
       "to": [
         "cabo-amarra",
@@ -296,7 +320,7 @@
       "endConnector": "bottom-hardware-side",
       "from": [
         "grillete-01",
-        "pin"
+        "bow"
       ],
       "to": [
         "grillete-03",
@@ -331,25 +355,6 @@
         "bow"
       ],
       "stretchAxis": "z"
-    }
-  ],
-  "repeatedSpans": [
-    {
-      "id": "cadena-mallete",
-      "asset": "/assets/cadena-mallete/cadena-mallete.glb",
-      "from": [
-        "grillete-09",
-        "bow"
-      ],
-      "to": [
-        "grillete-maestro",
-        "bow"
-      ],
-      "rotation": [
-        1.5707963267948966,
-        0,
-        0
-      ]
     }
   ]
 }
