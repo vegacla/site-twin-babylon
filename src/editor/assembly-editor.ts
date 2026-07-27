@@ -9,8 +9,13 @@ import {
 } from "@babylonjs/core";
 
 import type {
+  LoadedAssemblyInstance,
   LoadedAssetAssembly,
 } from "../assembly/load-asset-assembly";
+import { editorAssets } from "./asset-catalog";
+import { AssetPlacementTool } from "./asset-placement-tool";
+import type { PlacedAsset } from "./asset-placement-tool";
+import { AssetToolbar } from "./asset-toolbar";
 
 type EditorMode = "position" | "rotation" | "scale";
 
@@ -25,6 +30,8 @@ export class AssemblyEditor {
   private readonly selectedLabel: HTMLDivElement;
   private readonly transformText: HTMLPreElement;
   private readonly status: HTMLDivElement;
+  private readonly toolbar: AssetToolbar;
+  private readonly placement: AssetPlacementTool;
   private readonly pointerObserver;
   private readonly renderObserver;
   private lastSavedJson = "";
@@ -62,6 +69,20 @@ export class AssemblyEditor {
       HTMLDivElement,
     );
     document.body.appendChild(this.panel);
+    this.toolbar = new AssetToolbar(
+      editorAssets,
+      (asset) => {
+        this.setEnabled(true);
+        void this.placement.start(asset);
+        this.setStatus(`Colocando ${asset.label}`);
+      },
+    );
+    document.body.appendChild(this.toolbar.element);
+    this.placement = new AssetPlacementTool(
+      scene,
+      camera,
+      (asset) => this.addPlacedAsset(asset),
+    );
     this.lastSavedJson = this.exportAssemblyJson();
 
     this.pointerObserver =
@@ -94,6 +115,8 @@ export class AssemblyEditor {
       this.pointerObserver,
     );
     this.gizmos.dispose();
+    this.placement.dispose();
+    this.toolbar.dispose();
     if (this.autosaveTimer !== undefined) {
       window.clearTimeout(this.autosaveTimer);
     }
@@ -194,6 +217,73 @@ scale: -</pre>
       }
 
       current = current.parent;
+    }
+  }
+
+  private addPlacedAsset(asset: PlacedAsset): void {
+    const id = this.uniqueInstanceId(asset.asset.id);
+    asset.root.name = id;
+
+    const instance: LoadedAssemblyInstance = {
+      root: asset.root,
+      connectors: this.collectConnectors(asset.root),
+    };
+
+    this.assembly.instances.set(id, instance);
+    this.assembly.spec.instances.push({
+      id,
+      asset: asset.asset.url,
+      position: this.vectorTuple(
+        asset.root.position.subtract(this.assembly.origin),
+      ),
+      rotation: this.vectorTuple(asset.root.rotation),
+      scale: this.vectorTuple(asset.root.scaling),
+    });
+    this.rootIds.add(asset.root.uniqueId);
+    this.rootsById.set(asset.root.uniqueId, asset.root);
+    this.selected = asset.root;
+    this.gizmos.attachToNode(asset.root);
+    this.lastSavedJson = "";
+    this.queueAutosave();
+  }
+
+  private collectConnectors(
+    root: TransformNode,
+  ): Map<string, TransformNode> {
+    const connectors = new Map<string, TransformNode>();
+
+    for (const node of root.getChildTransformNodes()) {
+      const id = this.connectorId(node.name);
+      if (id) {
+        connectors.set(id, node);
+      }
+    }
+
+    for (const mesh of root.getChildMeshes()) {
+      const id = this.connectorId(mesh.name);
+      if (id) {
+        connectors.set(id, mesh);
+      }
+    }
+
+    return connectors;
+  }
+
+  private connectorId(name: string): string | null {
+    return name.startsWith("CONNECTOR__")
+      ? name.slice("CONNECTOR__".length)
+      : null;
+  }
+
+  private uniqueInstanceId(baseId: string): string {
+    let index = 1;
+
+    while (true) {
+      const id = `${baseId}-${String(index).padStart(2, "0")}`;
+      if (!this.assembly.instances.has(id)) {
+        return id;
+      }
+      index += 1;
     }
   }
 

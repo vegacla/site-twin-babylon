@@ -87,3 +87,42 @@ body {
   font-size: 12px;
   color: rgb(255 255 255 / 72%);
 }
+
+#asset-toolbar {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  left: 16px;
+  display: flex;
+  gap: 8px;
+  padding: 8px;
+  overflow-x: auto;
+  background: rgb(0 0 0 / 58%);
+  border-radius: 8px;
+}
+
+.asset-toolbar-item {
+  width: 64px;
+  height: 64px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  padding: 4px;
+  color: white;
+  background: rgb(255 255 255 / 12%);
+  border: 1px solid rgb(255 255 255 / 22%);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.asset-toolbar-item img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.asset-toolbar-fallback {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
