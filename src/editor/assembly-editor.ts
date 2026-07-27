@@ -214,8 +214,9 @@ scale: -</pre>
     if (!this.selected) {
       this.selectedLabel.textContent = "Sin seleccion";
       this.transformText.textContent = [
-        "position: -",
-        "rotation: -",
+        "position m: -",
+        "rotation deg: -",
+        "rotation rad: -",
         "scale: -",
       ].join("\n");
       return;
@@ -227,8 +228,9 @@ scale: -</pre>
 
     this.selectedLabel.textContent = this.selected.name;
     this.transformText.textContent = [
-      `position: ${this.formatVector(this.selected.position)}`,
-      `rotation: ${this.formatVector(rotation)}`,
+      `position m: ${this.formatVector(this.selected.position)}`,
+      `rotation deg: ${this.formatVector(this.toDegrees(rotation))}`,
+      `rotation rad: ${this.formatVector(rotation)}`,
       `scale: ${this.formatVector(this.selected.scaling)}`,
     ].join("\n");
   }
@@ -281,6 +283,14 @@ scale: -</pre>
 
   private round(value: number): number {
     return Math.round(value * 10000) / 10000;
+  }
+
+  private toDegrees(vector: Vector3): Vector3 {
+    return new Vector3(
+      vector.x * 180 / Math.PI,
+      vector.y * 180 / Math.PI,
+      vector.z * 180 / Math.PI,
+    );
   }
 
   private async copyJson(): Promise<void> {
