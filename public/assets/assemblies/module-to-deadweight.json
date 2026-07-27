@@ -291,14 +291,14 @@
       ],
       "to": [
         "grillete-08",
-        "pin"
+        "bow"
       ],
       "alignRotation": false
     },
     {
       "from": [
         "grillete-08",
-        "bow"
+        "pin"
       ],
       "to": [
         "destorcedor",
@@ -313,18 +313,29 @@
       ],
       "to": [
         "grillete-09",
-        "bow"
+        "pin"
       ],
       "alignRotation": false
     },
     {
       "from": [
         "grillete-09",
-        "pin"
+        "bow"
       ],
       "to": [
         "cadena-mallete",
         "start"
+      ],
+      "alignRotation": false
+    },
+    {
+      "from": [
+        "cadena-mallete",
+        "end"
+      ],
+      "to": [
+        "grillete-maestro",
+        "bow"
       ],
       "alignRotation": false
     },
@@ -379,7 +390,7 @@
       ],
       "to": [
         "grillete-08",
-        "pin"
+        "bow"
       ],
       "stretchAxis": "z"
     }
