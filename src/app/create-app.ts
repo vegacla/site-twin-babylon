@@ -37,6 +37,7 @@ import { defaultMooringConfig } from "../mooring/mooring-config";
 import { createFlatSeabed } from "../terrain/create-flat-seabed";
 
 import { loadSiteTwinAssets } from "../assets/load-site-twin-assets";
+import { AssemblyEditor } from "../editor/assembly-editor";
 
 import { createStandardMaterial } from "../rendering/material-factory";
 import { registerMesh } from "../rendering/render-registration";
@@ -218,7 +219,17 @@ export function createApp(
     waterMaterial: waterMat,
   };
 
-  void loadSiteTwinAssets(scene, layout, rendering);
+  let assemblyEditor: AssemblyEditor | null = null;
+
+  void loadSiteTwinAssets(scene, layout, rendering).then(
+    (assembly) => {
+      if (disposed) return;
+      assemblyEditor = new AssemblyEditor(
+        scene,
+        assembly,
+      );
+    },
+  );
 
   /*
    * Fondo marino.
@@ -385,6 +396,7 @@ export function createApp(
       );
 
       cameraController.dispose();
+      assemblyEditor?.dispose();
       waterSurface.dispose();
       environmentController.dispose();
       scene.dispose();

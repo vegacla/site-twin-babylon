@@ -22,7 +22,7 @@ Tarea: crear un editor en pantalla con `GizmoManager` para seleccionar instancia
 
 Validación: `pnpm build` pasa y el editor permite alternar posición, rotación y escala.
 
-Estado: abierto.
+Estado: cerrado.
 
 ## Ticket 4: Panel de transformaciones
 

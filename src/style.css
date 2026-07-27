@@ -35,3 +35,28 @@ body {
   font-size: 13px;
   opacity: 0.85;
 }
+
+#assembly-editor {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  display: flex;
+  gap: 6px;
+  padding: 8px;
+  background: rgb(0 0 0 / 55%);
+  border-radius: 8px;
+}
+
+#assembly-editor button {
+  color: white;
+  background: rgb(255 255 255 / 12%);
+  border: 1px solid rgb(255 255 255 / 22%);
+  border-radius: 6px;
+  padding: 6px 8px;
+  font: inherit;
+  cursor: pointer;
+}
+
+#assembly-editor.is-active button[data-action="toggle"] {
+  background: #1f7a4d;
+}
