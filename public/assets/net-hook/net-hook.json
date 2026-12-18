@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "net-hook",
+  "name": "net hook",
+  "assetTypeId": "net-hook",
+  "spatial": {
+    "unit": "meter",
+    "upAxis": "Y",
+    "forwardAxis": "Z",
+    "handedness": "right"
+  },
+  "model": {
+    "file": "net-hook.glb",
+    "dimensionsMeters": {
+      "width": 0.12,
+      "height": 0.04,
+      "depth": 0.25
+    }
+  },
+  "connectors": [
+    {
+      "id": "net-hook-seat",
+      "name": "Net Hook Seat",
+      "typeId": "net-attachment",
+      "source": "blender-node",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    }
+  ],
+  "allowedConnections": []
+}

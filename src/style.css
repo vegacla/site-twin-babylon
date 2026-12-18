@@ -38,7 +38,7 @@ body {
 
 #assembly-editor {
   position: fixed;
-  top: 16px;
+  top: 64px;
   right: 16px;
   display: grid;
   gap: 6px;
@@ -46,6 +46,11 @@ body {
   background: rgb(0 0 0 / 55%);
   border-radius: 8px;
   color: white;
+}
+
+#assembly-editor[hidden],
+#asset-toolbar[hidden] {
+  display: none;
 }
 
 .assembly-editor-toolbar {
@@ -101,6 +106,7 @@ body {
   border-radius: 8px;
 }
 
+.editor-menu-button,
 .asset-toolbar-item {
   width: 64px;
   height: 64px;
@@ -113,6 +119,96 @@ body {
   border: 1px solid rgb(255 255 255 / 22%);
   border-radius: 6px;
   cursor: pointer;
+}
+
+.editor-menu-button {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 0;
+}
+
+.editor-menu-button span {
+  width: 4px;
+  height: 4px;
+  background: white;
+  border-radius: 50%;
+}
+
+#editor-menu {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 2;
+  display: grid;
+  justify-items: end;
+  gap: 8px;
+}
+
+.editor-menu-panel {
+  display: grid;
+  gap: 10px;
+  min-width: 160px;
+  padding: 10px;
+  color: white;
+  background: rgb(0 0 0 / 64%);
+  border-radius: 8px;
+}
+
+.editor-menu-panel[hidden] {
+  display: none;
+}
+
+.switch-control {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.switch-control input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.switch-control-track {
+  position: relative;
+  width: 36px;
+  height: 20px;
+  background: rgb(255 255 255 / 18%);
+  border: 1px solid rgb(255 255 255 / 24%);
+  border-radius: 999px;
+}
+
+.switch-control-track::after {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  content: "";
+  background: white;
+  border-radius: 50%;
+  transition: transform 120ms ease;
+}
+
+.switch-control input:checked + .switch-control-track {
+  background: #1f7a4d;
+}
+
+.switch-control input:checked + .switch-control-track::after {
+  transform: translateX(16px);
+}
+
+.switch-control-label {
+  white-space: nowrap;
 }
 
 .asset-toolbar-item img {

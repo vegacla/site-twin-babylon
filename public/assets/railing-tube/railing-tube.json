@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "railing-tube",
+  "name": "railing tube",
+  "assetTypeId": "railing-tube",
+  "spatial": {
+    "unit": "meter",
+    "upAxis": "Y",
+    "forwardAxis": "Z",
+    "handedness": "right"
+  },
+  "model": {
+    "file": "railing-tube.glb",
+    "dimensionsMeters": {
+      "width": 2.0,
+      "height": 0.05,
+      "depth": 0.05
+    }
+  },
+  "connectors": [
+    {
+      "id": "start",
+      "name": "Start",
+      "typeId": "rail-seat",
+      "source": "blender-node",
+      "transform": {
+        "position": [
+          -1.0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "name": "End",
+      "typeId": "rail-seat",
+      "source": "blender-node",
+      "transform": {
+        "position": [
+          1.0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    }
+  ],
+  "allowedConnections": []
+}

@@ -1,0 +1,99 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "net-panel-side",
+  "name": "net panel side",
+  "assetTypeId": "net-panel-side",
+  "spatial": {
+    "unit": "meter",
+    "upAxis": "Y",
+    "forwardAxis": "Z",
+    "handedness": "right"
+  },
+  "model": {
+    "file": "net-panel-side.glb",
+    "dimensionsMeters": {
+      "width": 2.4,
+      "height": 0.02,
+      "depth": 1.8
+    }
+  },
+  "connectors": [
+    {
+      "id": "net-attachment-a",
+      "name": "Net Attachment A",
+      "typeId": "net-attachment",
+      "source": "blender-node",
+      "transform": {
+        "position": [
+          -1.2,
+          0,
+          0.9
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "net-attachment-b",
+      "name": "Net Attachment B",
+      "typeId": "net-attachment",
+      "source": "blender-node",
+      "transform": {
+        "position": [
+          1.2,
+          0,
+          0.9
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "net-attachment-c",
+      "name": "Net Attachment C",
+      "typeId": "net-attachment",
+      "source": "blender-node",
+      "transform": {
+        "position": [
+          -1.2,
+          0,
+          -0.9
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "net-attachment-d",
+      "name": "Net Attachment D",
+      "typeId": "net-attachment",
+      "source": "blender-node",
+      "transform": {
+        "position": [
+          1.2,
+          0,
+          -0.9
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    }
+  ],
+  "allowedConnections": []
+}

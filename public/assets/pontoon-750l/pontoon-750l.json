@@ -1,0 +1,99 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "pontoon-750l",
+  "name": "pontoon 750l",
+  "assetTypeId": "pontoon-750l",
+  "spatial": {
+    "unit": "meter",
+    "upAxis": "Y",
+    "forwardAxis": "Z",
+    "handedness": "right"
+  },
+  "model": {
+    "file": "pontoon-750l.glb",
+    "dimensionsMeters": {
+      "width": 1.7,
+      "height": 0.72,
+      "depth": 0.62
+    }
+  },
+  "connectors": [
+    {
+      "id": "wedge-track-left",
+      "name": "Wedge Track Left",
+      "typeId": "wedge-track",
+      "source": "blender-node",
+      "transform": {
+        "position": [
+          -0.425,
+          0,
+          0.341
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "wedge-track-right",
+      "name": "Wedge Track Right",
+      "typeId": "wedge-track",
+      "source": "blender-node",
+      "transform": {
+        "position": [
+          0.425,
+          0,
+          0.341
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "top-seat",
+      "name": "Top Seat",
+      "typeId": "pontoon-seat",
+      "source": "blender-node",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0.3596
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "center-of-buoyancy",
+      "name": "Center Of Buoyancy",
+      "typeId": "buoyancy-center",
+      "source": "blender-node",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    }
+  ],
+  "allowedConnections": []
+}

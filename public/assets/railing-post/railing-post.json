@@ -1,0 +1,99 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "railing-post",
+  "name": "railing post",
+  "assetTypeId": "railing-post",
+  "spatial": {
+    "unit": "meter",
+    "upAxis": "Y",
+    "forwardAxis": "Z",
+    "handedness": "right"
+  },
+  "model": {
+    "file": "railing-post.glb",
+    "dimensionsMeters": {
+      "width": 0.14,
+      "height": 0.14,
+      "depth": 1.0
+    }
+  },
+  "connectors": [
+    {
+      "id": "post-socket",
+      "name": "Post Socket",
+      "typeId": "railing-mount",
+      "source": "blender-node",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "rail-top",
+      "name": "Rail Top",
+      "typeId": "rail-seat",
+      "source": "blender-node",
+      "transform": {
+        "position": [
+          0,
+          0,
+          1.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "rail-mid",
+      "name": "Rail Mid",
+      "typeId": "rail-seat",
+      "source": "blender-node",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0.55
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "net-hook-seat",
+      "name": "Net Hook Seat",
+      "typeId": "net-attachment",
+      "source": "blender-node",
+      "transform": {
+        "position": [
+          0,
+          -0.025,
+          0.45
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    }
+  ],
+  "allowedConnections": []
+}

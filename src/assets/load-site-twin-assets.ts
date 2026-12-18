@@ -74,18 +74,13 @@ export async function loadSiteTwinAssets(
 ): Promise<LoadedAssetAssembly> {
   const headZ = layout.minZ;
 
-  const [, , assembly] = await Promise.all([
+  const [, assembly] = await Promise.all([
     loadAsset(scene, rendering, {
       name: "site-twin-ponton",
       url: "/assets/ponton/ponton.glb",
       position: new Vector3(0, 0, headZ - 60),
       rotationY: Math.PI / 2,
       skipMeshNames: ["Agua"],
-    }),
-    loadAsset(scene, rendering, {
-      name: "site-twin-flotador",
-      url: "/assets/flotador/flotador.glb",
-      position: new Vector3(-12, 0, headZ - 5),
     }),
     loadAssetAssemblyFromUrl(
       scene,

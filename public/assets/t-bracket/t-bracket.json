@@ -1,0 +1,80 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "t-bracket",
+  "name": "t bracket",
+  "assetTypeId": "t-bracket",
+  "spatial": {
+    "unit": "meter",
+    "upAxis": "Y",
+    "forwardAxis": "Z",
+    "handedness": "right"
+  },
+  "model": {
+    "file": "t-bracket.glb",
+    "dimensionsMeters": {
+      "width": 0.28,
+      "height": 0.18,
+      "depth": 0.24
+    }
+  },
+  "connectors": [
+    {
+      "id": "bracket-seat",
+      "name": "Bracket Seat",
+      "typeId": "bracket-seat",
+      "source": "blender-node",
+      "transform": {
+        "position": [
+          0,
+          0,
+          -0.12
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "section-a-coupling-axis",
+      "name": "Section A Coupling Axis",
+      "typeId": "coupling-axis",
+      "source": "blender-node",
+      "transform": {
+        "position": [
+          -0.14,
+          0,
+          0.04
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "section-b-coupling-axis",
+      "name": "Section B Coupling Axis",
+      "typeId": "coupling-axis",
+      "source": "blender-node",
+      "transform": {
+        "position": [
+          0.14,
+          0,
+          0.04
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    }
+  ],
+  "allowedConnections": []
+}

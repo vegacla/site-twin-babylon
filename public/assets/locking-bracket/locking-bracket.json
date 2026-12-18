@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "locking-bracket",
+  "name": "locking bracket",
+  "assetTypeId": "locking-bracket",
+  "spatial": {
+    "unit": "meter",
+    "upAxis": "Y",
+    "forwardAxis": "Z",
+    "handedness": "right"
+  },
+  "model": {
+    "file": "locking-bracket.glb",
+    "dimensionsMeters": {
+      "width": 0.26,
+      "height": 0.08,
+      "depth": 0.18
+    }
+  },
+  "connectors": [
+    {
+      "id": "bracket-seat",
+      "name": "Bracket Seat",
+      "typeId": "bracket-seat",
+      "source": "blender-node",
+      "transform": {
+        "position": [
+          0,
+          0,
+          -0.09
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "bolt-axis",
+      "name": "Bolt Axis",
+      "typeId": "bolt-axis",
+      "source": "blender-node",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0.03
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    }
+  ],
+  "allowedConnections": []
+}

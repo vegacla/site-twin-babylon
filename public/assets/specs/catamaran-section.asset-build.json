@@ -1,0 +1,658 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "catamaran-section",
+  "name": "Catamaran section",
+  "assetTypeId": "catamaran-section",
+  "assetBuilder": "walkway-section",
+  "spatial": {
+    "unit": "meter",
+    "upAxis": "Y",
+    "forwardAxis": "Z",
+    "handedness": "right"
+  },
+  "dimensionsMeters": {
+    "width": 1.98,
+    "height": 0.3,
+    "depth": 3.7
+  },
+  "materials": [
+    {
+      "id": "galvanized-steel",
+      "kind": "metal",
+      "color": [0.52, 0.54, 0.51, 1],
+      "metallic": 0.78,
+      "roughness": 0.32
+    },
+    {
+      "id": "antislip-plate",
+      "kind": "metal",
+      "color": [0.36, 0.38, 0.37, 1],
+      "metallic": 0.7,
+      "roughness": 0.36
+    }
+  ],
+  "parts": [
+    {
+      "id": "long-c-channel-left",
+      "name": "Left long C channel",
+      "kind": "c-channel",
+      "quantity": 1,
+      "materialId": "galvanized-steel",
+      "dimensionsMeters": {
+        "width": 0.1,
+        "height": 0.3,
+        "depth": 3.7
+      },
+      "physicalRole": {
+        "longAxis": "Z",
+        "openSide": "+X"
+      },
+      "transform": {
+        "position": [-0.94, 0, 0],
+        "rotation": [0, 0, 0, 1]
+      },
+      "geometry": {
+        "primitive": "c-channel",
+        "wallThickness": 0.008,
+        "openSide": "+X",
+        "bevel": 0.004
+      }
+    },
+    {
+      "id": "long-c-channel-right",
+      "name": "Right long C channel",
+      "kind": "c-channel",
+      "quantity": 1,
+      "materialId": "galvanized-steel",
+      "dimensionsMeters": {
+        "width": 0.1,
+        "height": 0.3,
+        "depth": 3.7
+      },
+      "physicalRole": {
+        "longAxis": "Z",
+        "openSide": "-X"
+      },
+      "transform": {
+        "position": [0.94, 0, 0],
+        "rotation": [0, 0, 0, 1]
+      },
+      "geometry": {
+        "primitive": "c-channel",
+        "wallThickness": 0.008,
+        "openSide": "-X",
+        "bevel": 0.004
+      }
+    },
+    {
+      "id": "short-c-channel-front",
+      "name": "Front short C channel",
+      "kind": "c-channel",
+      "quantity": 1,
+      "materialId": "galvanized-steel",
+      "dimensionsMeters": {
+        "width": 0.1,
+        "height": 0.3,
+        "depth": 1.98
+      },
+      "physicalRole": {
+        "longAxis": "X",
+        "openSide": "-Z"
+      },
+      "transform": {
+        "position": [0, 0, 1.8],
+        "rotation": [0, 0.7071068, 0, 0.7071068]
+      },
+      "geometry": {
+        "primitive": "c-channel",
+        "wallThickness": 0.008,
+        "openSide": "-Z",
+        "bevel": 0.004
+      }
+    },
+    {
+      "id": "short-c-channel-back",
+      "name": "Back short C channel",
+      "kind": "c-channel",
+      "quantity": 1,
+      "materialId": "galvanized-steel",
+      "dimensionsMeters": {
+        "width": 0.1,
+        "height": 0.3,
+        "depth": 1.98
+      },
+      "physicalRole": {
+        "longAxis": "X",
+        "openSide": "+Z"
+      },
+      "transform": {
+        "position": [0, 0, -1.8],
+        "rotation": [0, 0.7071068, 0, 0.7071068]
+      },
+      "geometry": {
+        "primitive": "c-channel",
+        "wallThickness": 0.008,
+        "openSide": "+Z",
+        "bevel": 0.004
+      }
+    },
+    {
+      "id": "cross-square-beam-01",
+      "name": "Cross square beam 01",
+      "kind": "square-profile",
+      "quantity": 1,
+      "materialId": "galvanized-steel",
+      "dimensionsMeters": {
+        "width": 1.78,
+        "height": 0.08,
+        "depth": 0.06
+      },
+      "physicalRole": {
+        "longAxis": "X"
+      },
+      "transform": {
+        "position": [0, -0.02, -1.11],
+        "rotation": [0, 0, 0, 1]
+      },
+      "geometry": {
+        "primitive": "box",
+        "bevel": 0.004
+      }
+    },
+    {
+      "id": "cross-square-beam-02",
+      "name": "Cross square beam 02",
+      "kind": "square-profile",
+      "quantity": 1,
+      "materialId": "galvanized-steel",
+      "dimensionsMeters": {
+        "width": 1.78,
+        "height": 0.08,
+        "depth": 0.06
+      },
+      "physicalRole": {
+        "longAxis": "X"
+      },
+      "transform": {
+        "position": [0, -0.02, -0.37],
+        "rotation": [0, 0, 0, 1]
+      },
+      "geometry": {
+        "primitive": "box",
+        "bevel": 0.004
+      }
+    },
+    {
+      "id": "cross-square-beam-03",
+      "name": "Cross square beam 03",
+      "kind": "square-profile",
+      "quantity": 1,
+      "materialId": "galvanized-steel",
+      "dimensionsMeters": {
+        "width": 1.78,
+        "height": 0.08,
+        "depth": 0.06
+      },
+      "physicalRole": {
+        "longAxis": "X"
+      },
+      "transform": {
+        "position": [0, -0.02, 0.37],
+        "rotation": [0, 0, 0, 1]
+      },
+      "geometry": {
+        "primitive": "box",
+        "bevel": 0.004
+      }
+    },
+    {
+      "id": "cross-square-beam-04",
+      "name": "Cross square beam 04",
+      "kind": "square-profile",
+      "quantity": 1,
+      "materialId": "galvanized-steel",
+      "dimensionsMeters": {
+        "width": 1.78,
+        "height": 0.08,
+        "depth": 0.06
+      },
+      "physicalRole": {
+        "longAxis": "X"
+      },
+      "transform": {
+        "position": [0, -0.02, 1.11],
+        "rotation": [0, 0, 0, 1]
+      },
+      "geometry": {
+        "primitive": "box",
+        "bevel": 0.004
+      }
+    },
+    {
+      "id": "outer-lug-left-front",
+      "name": "Left front outer U lug",
+      "kind": "u-lug",
+      "quantity": 1,
+      "materialId": "galvanized-steel",
+      "dimensionsMeters": {
+        "width": 0.2,
+        "height": 0.18,
+        "depth": 0.04
+      },
+      "physicalRole": {
+        "mountFace": "-X",
+        "weldedEndsTo": "long-c-channel-left"
+      },
+      "transform": {
+        "position": [-0.998967, 0.02, -0.95],
+        "rotation": [0, 0, 0.727148, 0.686481]
+      },
+      "geometry": {
+        "primitive": "tube-path",
+        "tubeRadius": 0.018,
+        "resolution": 4,
+        "points": [
+          [0, 0, 0.1],
+          [0, 0.046587, 0.096593],
+          [0, 0.09, 0.086603],
+          [0, 0.127279, 0.070711],
+          [0, 0.155885, 0.05],
+          [0, 0.173867, 0.025882],
+          [0, 0.18, 0],
+          [0, 0.173867, -0.025882],
+          [0, 0.155885, -0.05],
+          [0, 0.127279, -0.070711],
+          [0, 0.09, -0.086603],
+          [0, 0.046587, -0.096593],
+          [0, 0, -0.1]
+        ]
+      }
+    },
+    {
+      "id": "outer-lug-left-back",
+      "name": "Left back outer U lug",
+      "kind": "u-lug",
+      "quantity": 1,
+      "materialId": "galvanized-steel",
+      "dimensionsMeters": {
+        "width": 0.2,
+        "height": 0.18,
+        "depth": 0.04
+      },
+      "physicalRole": {
+        "mountFace": "-X",
+        "weldedEndsTo": "long-c-channel-left"
+      },
+      "transform": {
+        "position": [-0.998967, 0.02, 0.95],
+        "rotation": [0, 0, 0.727148, 0.686481]
+      },
+      "geometry": {
+        "primitive": "tube-path",
+        "tubeRadius": 0.018,
+        "resolution": 4,
+        "points": [
+          [0, 0, 0.1],
+          [0, 0.046587, 0.096593],
+          [0, 0.09, 0.086603],
+          [0, 0.127279, 0.070711],
+          [0, 0.155885, 0.05],
+          [0, 0.173867, 0.025882],
+          [0, 0.18, 0],
+          [0, 0.173867, -0.025882],
+          [0, 0.155885, -0.05],
+          [0, 0.127279, -0.070711],
+          [0, 0.09, -0.086603],
+          [0, 0.046587, -0.096593],
+          [0, 0, -0.1]
+        ]
+      }
+    },
+    {
+      "id": "outer-lug-right-front",
+      "name": "Right front outer U lug",
+      "kind": "u-lug",
+      "quantity": 1,
+      "materialId": "galvanized-steel",
+      "dimensionsMeters": {
+        "width": 0.2,
+        "height": 0.18,
+        "depth": 0.04
+      },
+      "physicalRole": {
+        "mountFace": "+X",
+        "weldedEndsTo": "long-c-channel-right"
+      },
+      "transform": {
+        "position": [0.998967, 0.02, -0.95],
+        "rotation": [0, 0, -0.727148, 0.686481]
+      },
+      "geometry": {
+        "primitive": "tube-path",
+        "tubeRadius": 0.018,
+        "resolution": 4,
+        "points": [
+          [0, 0, 0.1],
+          [0, 0.046587, 0.096593],
+          [0, 0.09, 0.086603],
+          [0, 0.127279, 0.070711],
+          [0, 0.155885, 0.05],
+          [0, 0.173867, 0.025882],
+          [0, 0.18, 0],
+          [0, 0.173867, -0.025882],
+          [0, 0.155885, -0.05],
+          [0, 0.127279, -0.070711],
+          [0, 0.09, -0.086603],
+          [0, 0.046587, -0.096593],
+          [0, 0, -0.1]
+        ]
+      }
+    },
+    {
+      "id": "outer-lug-right-back",
+      "name": "Right back outer U lug",
+      "kind": "u-lug",
+      "quantity": 1,
+      "materialId": "galvanized-steel",
+      "dimensionsMeters": {
+        "width": 0.2,
+        "height": 0.18,
+        "depth": 0.04
+      },
+      "physicalRole": {
+        "mountFace": "+X",
+        "weldedEndsTo": "long-c-channel-right"
+      },
+      "transform": {
+        "position": [0.998967, 0.02, 0.95],
+        "rotation": [0, 0, -0.727148, 0.686481]
+      },
+      "geometry": {
+        "primitive": "tube-path",
+        "tubeRadius": 0.018,
+        "resolution": 4,
+        "points": [
+          [0, 0, 0.1],
+          [0, 0.046587, 0.096593],
+          [0, 0.09, 0.086603],
+          [0, 0.127279, 0.070711],
+          [0, 0.155885, 0.05],
+          [0, 0.173867, 0.025882],
+          [0, 0.18, 0],
+          [0, 0.173867, -0.025882],
+          [0, 0.155885, -0.05],
+          [0, 0.127279, -0.070711],
+          [0, 0.09, -0.086603],
+          [0, 0.046587, -0.096593],
+          [0, 0, -0.1]
+        ]
+      }
+    },
+    {
+      "id": "outer-bushing-left-front-a",
+      "name": "Left front outer bushing A",
+      "kind": "bushing",
+      "quantity": 1,
+      "materialId": "galvanized-steel",
+      "dimensionsMeters": {
+        "width": 0.12,
+        "height": 0.12,
+        "depth": 0.1
+      },
+      "physicalRole": {
+        "mountFace": "-X",
+        "axis": "Z",
+        "weldedTo": "long-c-channel-left"
+      },
+      "transform": {
+        "position": [-1.03, 0, -0.55],
+        "rotation": [0, 0, 0, 1]
+      },
+      "geometry": {
+        "primitive": "hollow-cylinder",
+        "outerRadius": 0.06,
+        "innerRadius": 0.035,
+        "bevel": 0.002
+      }
+    },
+    {
+      "id": "outer-bushing-left-front-b",
+      "name": "Left front outer bushing B",
+      "kind": "bushing",
+      "quantity": 1,
+      "materialId": "galvanized-steel",
+      "dimensionsMeters": {
+        "width": 0.12,
+        "height": 0.12,
+        "depth": 0.1
+      },
+      "physicalRole": {
+        "mountFace": "-X",
+        "axis": "Z",
+        "weldedTo": "long-c-channel-left"
+      },
+      "transform": {
+        "position": [-1.03, 0, -0.35],
+        "rotation": [0, 0, 0, 1]
+      },
+      "geometry": {
+        "primitive": "hollow-cylinder",
+        "outerRadius": 0.06,
+        "innerRadius": 0.035,
+        "bevel": 0.002
+      }
+    },
+    {
+      "id": "outer-bushing-left-back-a",
+      "name": "Left back outer bushing A",
+      "kind": "bushing",
+      "quantity": 1,
+      "materialId": "galvanized-steel",
+      "dimensionsMeters": {
+        "width": 0.12,
+        "height": 0.12,
+        "depth": 0.1
+      },
+      "physicalRole": {
+        "mountFace": "-X",
+        "axis": "Z",
+        "weldedTo": "long-c-channel-left"
+      },
+      "transform": {
+        "position": [-1.03, 0, 0.35],
+        "rotation": [0, 0, 0, 1]
+      },
+      "geometry": {
+        "primitive": "hollow-cylinder",
+        "outerRadius": 0.06,
+        "innerRadius": 0.035,
+        "bevel": 0.002
+      }
+    },
+    {
+      "id": "outer-bushing-left-back-b",
+      "name": "Left back outer bushing B",
+      "kind": "bushing",
+      "quantity": 1,
+      "materialId": "galvanized-steel",
+      "dimensionsMeters": {
+        "width": 0.12,
+        "height": 0.12,
+        "depth": 0.1
+      },
+      "physicalRole": {
+        "mountFace": "-X",
+        "axis": "Z",
+        "weldedTo": "long-c-channel-left"
+      },
+      "transform": {
+        "position": [-1.03, 0, 0.55],
+        "rotation": [0, 0, 0, 1]
+      },
+      "geometry": {
+        "primitive": "hollow-cylinder",
+        "outerRadius": 0.06,
+        "innerRadius": 0.035,
+        "bevel": 0.002
+      }
+    },
+    {
+      "id": "outer-bushing-right-front-center",
+      "name": "Right front center outer bushing",
+      "kind": "bushing",
+      "quantity": 1,
+      "materialId": "galvanized-steel",
+      "dimensionsMeters": {
+        "width": 0.12,
+        "height": 0.12,
+        "depth": 0.1
+      },
+      "physicalRole": {
+        "mountFace": "+X",
+        "axis": "Z",
+        "weldedTo": "long-c-channel-right"
+      },
+      "transform": {
+        "position": [1.03, 0, -0.45],
+        "rotation": [0, 0, 0, 1]
+      },
+      "geometry": {
+        "primitive": "hollow-cylinder",
+        "outerRadius": 0.06,
+        "innerRadius": 0.035,
+        "bevel": 0.002
+      }
+    },
+    {
+      "id": "outer-bushing-right-back-center",
+      "name": "Right back center outer bushing",
+      "kind": "bushing",
+      "quantity": 1,
+      "materialId": "galvanized-steel",
+      "dimensionsMeters": {
+        "width": 0.12,
+        "height": 0.12,
+        "depth": 0.1
+      },
+      "physicalRole": {
+        "mountFace": "+X",
+        "axis": "Z",
+        "weldedTo": "long-c-channel-right"
+      },
+      "transform": {
+        "position": [1.03, 0, 0.45],
+        "rotation": [0, 0, 0, 1]
+      },
+      "geometry": {
+        "primitive": "hollow-cylinder",
+        "outerRadius": 0.06,
+        "innerRadius": 0.035,
+        "bevel": 0.002
+      }
+    },
+    {
+      "id": "full-frame-antislip-plate",
+      "name": "Full frame perforated antislip plate",
+      "kind": "perforated-antislip-plate",
+      "quantity": 1,
+      "materialId": "antislip-plate",
+      "dimensionsMeters": {
+        "width": 1.98,
+        "height": 0.035,
+        "depth": 3.7
+      },
+      "physicalRole": {
+        "surfaceNormal": "+Y"
+      },
+      "transform": {
+        "position": [0, 0.1325, 0],
+        "rotation": [0, 0, 0, 1]
+      },
+      "geometry": {
+        "primitive": "box",
+        "pattern": "perforated-antislip",
+        "holeDiameter": 0.025,
+        "holeSpacing": 0.12,
+        "bevel": 0.006
+      }
+    }
+  ],
+  "connectors": [
+    {
+      "id": "walkway-end-a",
+      "name": "Walkway End A",
+      "typeId": "walkway-end",
+      "position": [0, 0, -1.85],
+      "rotation": [0, 1, 0, 0]
+    },
+    {
+      "id": "walkway-end-b",
+      "name": "Walkway End B",
+      "typeId": "walkway-end",
+      "position": [0, 0, 1.85],
+      "rotation": [0, 0, 0, 1]
+    },
+    {
+      "id": "pontoon-seat-left",
+      "name": "Pontoon Seat Left",
+      "typeId": "pontoon-seat",
+      "position": [-0.62, -0.16, 0],
+      "rotation": [0, 0, 0, 1]
+    },
+    {
+      "id": "pontoon-seat-right",
+      "name": "Pontoon Seat Right",
+      "typeId": "pontoon-seat",
+      "position": [0.62, -0.16, 0],
+      "rotation": [0, 0, 0, 1]
+    },
+    {
+      "id": "coupling-axis-left-front-a",
+      "name": "Coupling Axis Left Front A",
+      "typeId": "coupling-axis",
+      "position": [-1.03, 0, -0.55],
+      "rotation": [0, 0, 0, 1]
+    },
+    {
+      "id": "coupling-axis-left-front-b",
+      "name": "Coupling Axis Left Front B",
+      "typeId": "coupling-axis",
+      "position": [-1.03, 0, -0.35],
+      "rotation": [0, 0, 0, 1]
+    },
+    {
+      "id": "coupling-axis-left-back-a",
+      "name": "Coupling Axis Left Back A",
+      "typeId": "coupling-axis",
+      "position": [-1.03, 0, 0.35],
+      "rotation": [0, 0, 0, 1]
+    },
+    {
+      "id": "coupling-axis-left-back-b",
+      "name": "Coupling Axis Left Back B",
+      "typeId": "coupling-axis",
+      "position": [-1.03, 0, 0.55],
+      "rotation": [0, 0, 0, 1]
+    },
+    {
+      "id": "coupling-axis-right-front-center",
+      "name": "Coupling Axis Right Front Center",
+      "typeId": "coupling-axis",
+      "position": [1.03, 0, -0.45],
+      "rotation": [0, 0, 0, 1]
+    },
+    {
+      "id": "coupling-axis-right-back-center",
+      "name": "Coupling Axis Right Back Center",
+      "typeId": "coupling-axis",
+      "position": [1.03, 0, 0.45],
+      "rotation": [0, 0, 0, 1]
+    }
+  ],
+  "exports": {
+    "blend": true,
+    "glb": true,
+    "thumbnail": true,
+    "manifest": true
+  }
+}

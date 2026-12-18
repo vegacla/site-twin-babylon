@@ -1,0 +1,80 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "heavy-load-mooring-point",
+  "name": "heavy load mooring point",
+  "assetTypeId": "heavy-load-mooring-point",
+  "spatial": {
+    "unit": "meter",
+    "upAxis": "Y",
+    "forwardAxis": "Z",
+    "handedness": "right"
+  },
+  "model": {
+    "file": "heavy-load-mooring-point.glb",
+    "dimensionsMeters": {
+      "width": 0.36,
+      "height": 0.18,
+      "depth": 0.34
+    }
+  },
+  "connectors": [
+    {
+      "id": "weld-seat",
+      "name": "Weld Seat",
+      "typeId": "weld-point",
+      "source": "blender-node",
+      "transform": {
+        "position": [
+          0,
+          0,
+          -0.065
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "shackle-eye",
+      "name": "Shackle Eye",
+      "typeId": "mooring-eye",
+      "source": "blender-node",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0.17
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "load-axis",
+      "name": "Load Axis",
+      "typeId": "load-axis",
+      "source": "blender-node",
+      "transform": {
+        "position": [
+          0,
+          -0.1,
+          0.17
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    }
+  ],
+  "allowedConnections": []
+}

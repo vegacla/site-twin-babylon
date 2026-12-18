@@ -1,0 +1,214 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "catamaran-section",
+  "name": "Catamaran section",
+  "assetTypeId": "catamaran-section",
+  "spatial": {
+    "unit": "meter",
+    "upAxis": "Y",
+    "forwardAxis": "Z",
+    "handedness": "right"
+  },
+  "model": {
+    "file": "catamaran-section.glb",
+    "thumbnail": "catamaran-section-render.png",
+    "dimensionsMeters": {
+      "width": 1.98,
+      "height": 0.3,
+      "depth": 3.7
+    }
+  },
+  "connectors": [
+    {
+      "id": "walkway-end-a",
+      "name": "Walkway End A",
+      "typeId": "walkway-end",
+      "source": "blender-node",
+      "transform": {
+        "position": [
+          0,
+          0,
+          -1.85
+        ],
+        "rotation": [
+          0,
+          1,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "walkway-end-b",
+      "name": "Walkway End B",
+      "typeId": "walkway-end",
+      "source": "blender-node",
+      "transform": {
+        "position": [
+          0,
+          0,
+          1.85
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "pontoon-seat-left",
+      "name": "Pontoon Seat Left",
+      "typeId": "pontoon-seat",
+      "source": "blender-node",
+      "transform": {
+        "position": [
+          -0.62,
+          -0.16,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "pontoon-seat-right",
+      "name": "Pontoon Seat Right",
+      "typeId": "pontoon-seat",
+      "source": "blender-node",
+      "transform": {
+        "position": [
+          0.62,
+          -0.16,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "coupling-axis-left-front-a",
+      "name": "Coupling Axis Left Front A",
+      "typeId": "coupling-axis",
+      "source": "blender-node",
+      "transform": {
+        "position": [
+          -1.03,
+          0,
+          -0.55
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "coupling-axis-left-front-b",
+      "name": "Coupling Axis Left Front B",
+      "typeId": "coupling-axis",
+      "source": "blender-node",
+      "transform": {
+        "position": [
+          -1.03,
+          0,
+          -0.35
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "coupling-axis-left-back-a",
+      "name": "Coupling Axis Left Back A",
+      "typeId": "coupling-axis",
+      "source": "blender-node",
+      "transform": {
+        "position": [
+          -1.03,
+          0,
+          0.35
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "coupling-axis-left-back-b",
+      "name": "Coupling Axis Left Back B",
+      "typeId": "coupling-axis",
+      "source": "blender-node",
+      "transform": {
+        "position": [
+          -1.03,
+          0,
+          0.55
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "coupling-axis-right-front-center",
+      "name": "Coupling Axis Right Front Center",
+      "typeId": "coupling-axis",
+      "source": "blender-node",
+      "transform": {
+        "position": [
+          1.03,
+          0,
+          -0.45
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "coupling-axis-right-back-center",
+      "name": "Coupling Axis Right Back Center",
+      "typeId": "coupling-axis",
+      "source": "blender-node",
+      "transform": {
+        "position": [
+          1.03,
+          0,
+          0.45
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    }
+  ],
+  "allowedConnections": []
+}

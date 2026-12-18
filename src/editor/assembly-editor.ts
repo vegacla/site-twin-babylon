@@ -12,10 +12,11 @@ import type {
   LoadedAssemblyInstance,
   LoadedAssetAssembly,
 } from "../assembly/load-asset-assembly";
-import { editorAssets } from "./asset-catalog";
+import { loadEditorAssets } from "./asset-catalog";
 import { AssetPlacementTool } from "./asset-placement-tool";
 import type { PlacedAsset } from "./asset-placement-tool";
 import { AssetToolbar } from "./asset-toolbar";
+import { EditorMenu } from "./editor-menu";
 
 type EditorMode = "position" | "rotation" | "scale";
 
@@ -31,6 +32,7 @@ export class AssemblyEditor {
   private readonly transformText: HTMLPreElement;
   private readonly status: HTMLDivElement;
   private readonly toolbar: AssetToolbar;
+  private readonly menu: EditorMenu;
   private readonly placement: AssetPlacementTool;
   private readonly pointerObserver;
   private readonly renderObserver;
@@ -69,21 +71,31 @@ export class AssemblyEditor {
       HTMLDivElement,
     );
     document.body.appendChild(this.panel);
-    this.toolbar = new AssetToolbar(
-      editorAssets,
-      (asset) => {
-        this.setEnabled(true);
-        void this.placement.start(asset);
-        this.setStatus(`Colocando ${asset.label}`);
-      },
-    );
+    this.toolbar = new AssetToolbar([], (asset) => {
+      this.setEnabled(true);
+      void this.placement.start(asset);
+      this.setStatus(`Colocando ${asset.label}`);
+    });
+    this.toolbar.setLoading();
     document.body.appendChild(this.toolbar.element);
+    this.menu = new EditorMenu({
+      showEditor: true,
+      showToolbar: true,
+      onShowEditorChange: (checked) => {
+        this.setEditorVisible(checked);
+      },
+      onShowToolbarChange: (checked) => {
+        this.toolbar.element.hidden = !checked;
+      },
+    });
+    document.body.appendChild(this.menu.element);
     this.placement = new AssetPlacementTool(
       scene,
       camera,
       (asset) => this.addPlacedAsset(asset),
     );
     this.lastSavedJson = this.exportAssemblyJson();
+    void this.loadToolbarAssets();
 
     this.pointerObserver =
       scene.onPointerObservable.add((event) => {
@@ -117,6 +129,7 @@ export class AssemblyEditor {
     this.gizmos.dispose();
     this.placement.dispose();
     this.toolbar.dispose();
+    this.menu.dispose();
     if (this.autosaveTimer !== undefined) {
       window.clearTimeout(this.autosaveTimer);
     }
@@ -188,6 +201,26 @@ scale: -</pre>
       this.selected = null;
       this.gizmos.attachToNode(null);
       this.updateTransformPanel();
+    }
+  }
+
+  private setEditorVisible(visible: boolean): void {
+    this.panel.hidden = !visible;
+
+    if (!visible) {
+      this.setEnabled(false);
+    }
+  }
+
+  private async loadToolbarAssets(): Promise<void> {
+    try {
+      const assets = await loadEditorAssets();
+      this.toolbar.setAssets(assets);
+      this.setStatus(`${assets.length} assets cargados`);
+    } catch (error) {
+      console.error(error);
+      this.toolbar.setAssets([]);
+      this.setStatus("Discovery de assets fallo");
     }
   }
 

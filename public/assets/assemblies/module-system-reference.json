@@ -1,0 +1,97 @@
+{
+  "instances": [
+    {
+      "id": "module-01-catamaran-section-01",
+      "instanceId": "module-01-catamaran-section-01",
+      "assetType": "catamaran-section",
+      "asset": "/assets/catamaran-section/catamaran-section.glb",
+      "position": [0, 0, 0]
+    },
+    {
+      "id": "module-01-i-section-01",
+      "instanceId": "module-01-i-section-01",
+      "assetType": "i-section",
+      "asset": "/assets/i-section/i-section.glb",
+      "position": [2.8, 0, 0]
+    },
+    {
+      "id": "module-01-outrigger-section-01",
+      "instanceId": "module-01-outrigger-section-01",
+      "assetType": "outrigger-section",
+      "asset": "/assets/outrigger-section/outrigger-section.glb",
+      "position": [0, 0, -1.2]
+    },
+    {
+      "id": "module-01-pontoon-left-750",
+      "instanceId": "module-01-pontoon-left-750",
+      "assetType": "pontoon-750l",
+      "asset": "/assets/pontoon-750l/pontoon-750l.glb",
+      "position": [-0.45, -0.42, 0.28]
+    },
+    {
+      "id": "module-01-pontoon-right-900",
+      "instanceId": "module-01-pontoon-right-900",
+      "assetType": "pontoon-900l",
+      "asset": "/assets/pontoon-900l/pontoon-900l.glb",
+      "position": [0.45, -0.42, -0.28]
+    },
+    {
+      "id": "module-01-torsion-coupling-01",
+      "instanceId": "module-01-torsion-coupling-01",
+      "assetType": "torsion-coupling",
+      "asset": "/assets/torsion-coupling/torsion-coupling.glb",
+      "position": [1.5, 0.05, 0]
+    },
+    {
+      "id": "module-01-mooring-point-01",
+      "instanceId": "module-01-mooring-point-01",
+      "assetType": "heavy-load-mooring-point",
+      "asset": "/assets/heavy-load-mooring-point/heavy-load-mooring-point.glb",
+      "position": [-0.8, 0.22, -0.65]
+    },
+    {
+      "id": "module-01-railing-post-01",
+      "instanceId": "module-01-railing-post-01",
+      "assetType": "railing-post",
+      "asset": "/assets/railing-post/railing-post.glb",
+      "position": [-1.0, 0.38, 0.62]
+    },
+    {
+      "id": "module-01-railing-post-02",
+      "instanceId": "module-01-railing-post-02",
+      "assetType": "railing-post",
+      "asset": "/assets/railing-post/railing-post.glb",
+      "position": [1.0, 0.38, 0.62]
+    },
+    {
+      "id": "module-01-railing-tube-top-01",
+      "instanceId": "module-01-railing-tube-top-01",
+      "assetType": "railing-tube",
+      "asset": "/assets/railing-tube/railing-tube.glb",
+      "position": [0, 1.38, 0.62]
+    },
+    {
+      "id": "module-01-net-hook-01",
+      "instanceId": "module-01-net-hook-01",
+      "assetType": "net-hook",
+      "asset": "/assets/net-hook/net-hook.glb",
+      "position": [-1.0, 0.82, 0.58]
+    },
+    {
+      "id": "module-01-net-panel-side-01",
+      "instanceId": "module-01-net-panel-side-01",
+      "assetType": "net-panel-side",
+      "asset": "/assets/net-panel-side/net-panel-side.glb",
+      "position": [0, -0.45, 0.82]
+    },
+    {
+      "id": "module-01-net-panel-bottom-01",
+      "instanceId": "module-01-net-panel-bottom-01",
+      "assetType": "net-panel-bottom",
+      "asset": "/assets/net-panel-bottom/net-panel-bottom.glb",
+      "position": [0, -1.9, 0]
+    }
+  ],
+  "connections": [],
+  "spans": []
+}

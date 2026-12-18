@@ -12,6 +12,7 @@ dist/
 *.log
 *.err.log
 *.blend[0-9]
+__pycache__/
 
 .DS_Store
 Thumbs.db

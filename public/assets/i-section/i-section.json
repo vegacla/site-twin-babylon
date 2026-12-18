@@ -1,0 +1,232 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "i-section",
+  "name": "i section",
+  "assetTypeId": "i-section",
+  "spatial": {
+    "unit": "meter",
+    "upAxis": "Y",
+    "forwardAxis": "Z",
+    "handedness": "right"
+  },
+  "model": {
+    "file": "i-section.glb",
+    "dimensionsMeters": {
+      "width": 2.4,
+      "height": 1.0,
+      "depth": 0.8
+    }
+  },
+  "connectors": [
+    {
+      "id": "walkway-end-a",
+      "name": "Walkway End A",
+      "typeId": "walkway-end",
+      "source": "blender-node",
+      "transform": {
+        "position": [
+          -1.2,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "walkway-end-b",
+      "name": "Walkway End B",
+      "typeId": "walkway-end",
+      "source": "blender-node",
+      "transform": {
+        "position": [
+          1.2,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "coupling-axis-a",
+      "name": "Coupling Axis A",
+      "typeId": "coupling-axis",
+      "source": "blender-node",
+      "transform": {
+        "position": [
+          -1.2,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "coupling-axis-b",
+      "name": "Coupling Axis B",
+      "typeId": "coupling-axis",
+      "source": "blender-node",
+      "transform": {
+        "position": [
+          1.2,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "pontoon-seat-left",
+      "name": "Pontoon Seat Left",
+      "typeId": "pontoon-seat",
+      "source": "blender-node",
+      "transform": {
+        "position": [
+          0,
+          -0.34,
+          -0.26
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "pontoon-seat-right",
+      "name": "Pontoon Seat Right",
+      "typeId": "pontoon-seat",
+      "source": "blender-node",
+      "transform": {
+        "position": [
+          0,
+          0.34,
+          -0.26
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "post-socket--0.8",
+      "name": "Post Socket  0.8",
+      "typeId": "railing-mount",
+      "source": "blender-node",
+      "transform": {
+        "position": [
+          -0.84,
+          0.5,
+          0.19
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "post-socket-0.0",
+      "name": "Post Socket 0.0",
+      "typeId": "railing-mount",
+      "source": "blender-node",
+      "transform": {
+        "position": [
+          0,
+          0.5,
+          0.19
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "post-socket-0.8",
+      "name": "Post Socket 0.8",
+      "typeId": "railing-mount",
+      "source": "blender-node",
+      "transform": {
+        "position": [
+          0.84,
+          0.5,
+          0.19
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "mooring-seat-a",
+      "name": "Mooring Seat A",
+      "typeId": "weld-point",
+      "source": "blender-node",
+      "transform": {
+        "position": [
+          -0.6,
+          -0.5,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "mooring-seat-b",
+      "name": "Mooring Seat B",
+      "typeId": "weld-point",
+      "source": "blender-node",
+      "transform": {
+        "position": [
+          0.6,
+          -0.5,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    }
+  ],
+  "allowedConnections": []
+}

@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "bolt-m27",
+  "name": "bolt m27",
+  "assetTypeId": "bolt-m27",
+  "spatial": {
+    "unit": "meter",
+    "upAxis": "Y",
+    "forwardAxis": "Z",
+    "handedness": "right"
+  },
+  "model": {
+    "file": "bolt-m27.glb",
+    "dimensionsMeters": {
+      "width": 0.35,
+      "height": 0.07,
+      "depth": 0.07
+    }
+  },
+  "connectors": [
+    {
+      "id": "bolt-axis",
+      "name": "Bolt Axis",
+      "typeId": "bolt-axis",
+      "source": "blender-node",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "nut-side",
+      "name": "Nut Side",
+      "typeId": "thread-end",
+      "source": "blender-node",
+      "transform": {
+        "position": [
+          0.16,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    }
+  ],
+  "allowedConnections": []
+}
